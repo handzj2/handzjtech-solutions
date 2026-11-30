@@ -200,7 +200,19 @@ export default function DiagnosticWizard() {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button type="button" onClick={() => setStep(2)}>
+              <Button
+                type="button"
+                onClick={() => {
+                  if (!answers.problemText.trim() || answers.problemText.trim().length < 20) {
+                    setStep1Error(
+                      "Please describe the problem in a few sentences (at least 20 characters) so the next steps are useful."
+                    );
+                    return;
+                  }
+                  setStep1Error(null);
+                  setStep(2);
+                }}
+              >
                 Continue
               </Button>
             </div>

@@ -42,6 +42,7 @@ export default function ProductsPage() {
             as="h1"
             title="Products"
             description="Five systems, covering lending, loan management, point-of-sale/business management, and digital receipts. Detailed feature pages are published once each product's content is verified — for now, here's what each one is. Current inventory is not a permanent ceiling."
+            strike="green"
           />
         </Container>
       </section>

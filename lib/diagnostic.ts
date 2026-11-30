@@ -141,6 +141,9 @@ export function buildAssessment(answers: DiagnosticAnswers): AssessmentResult {
     "mobile money",
     "collections",
     "arrears",
+    "disbursement",
+    "loan book",
+    "repayment",
   ]);
   const hasStock = containsAny(blob, [
     "stock",
@@ -181,6 +184,9 @@ export function buildAssessment(answers: DiagnosticAnswers): AssessmentResult {
     "not serving",
     "not working properly",
     "configure",
+    "pos",
+    "point of sale",
+    "lending software",
   ]);
   const wantsNewSystem = containsAny(blob, [
     "need a system",
@@ -251,7 +257,7 @@ export function buildAssessment(answers: DiagnosticAnswers): AssessmentResult {
     informationStillNeeded.push("List of current tools (spreadsheets, POS, lending software, WhatsApp workflows, etc.)");
   if (!answers.whoAffected.trim())
     informationStillNeeded.push("Which roles are most affected (owners, cashiers, field staff, finance)");
-  if (wantsNewSystem)
+  if (recommended === "custom-software" || wantsNewSystem)
     informationStillNeeded.push("Whether a simpler process or configuration change could meet the need first");
 
   const priorityNotes: string[] = [

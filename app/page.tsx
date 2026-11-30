@@ -100,33 +100,48 @@ export default function HomePage() {
       </section>
 
       {/* DARK — What problems we solve */}
-      <section className="bg-ink py-16 sm:py-20">
+      <section className="bg-ink py-16 sm:py-24">
         <Container>
-          <SectionHeading
-            as="h2"
-            tone="dark"
-            title="Problems businesses bring to us"
-            description="Practical operational friction — not technology theatre."
-          />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Payments and collections that are hard to reconcile",
-              "Stock or order records that do not match reality",
-              "Systems and spreadsheets that do not talk to each other",
-              "Reports that take too long to prepare",
-              "Staff repeating the same manual steps every day",
-              "Software that is in place but not serving the operation",
-            ].map((item) => (
-              <li
-                key={item}
-                className="rounded border border-white/10 bg-ink-soft px-5 py-4 text-sm leading-relaxed text-white/75"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10">
-            <Button href="/diagnostic">Describe your situation</Button>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                Why businesses come
+              </p>
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Operational problems — stated in plain language
+              </h2>
+              <div className="mt-5">
+                <HandzJStrike tone="amber" angled className="w-14" />
+              </div>
+              <p className="mt-6 text-sm leading-relaxed text-white/65">
+                You do not need a technology brief to start. If the work is
+                slow, error-prone, or scattered across tools, that is enough
+                context for a useful conversation.
+              </p>
+              <div className="mt-8">
+                <Button href="/diagnostic">Describe your situation</Button>
+              </div>
+            </div>
+            <ol className="lg:col-span-7 space-y-0 divide-y divide-white/10 border-y border-white/10">
+              {[
+                "Payments and collections that are hard to reconcile",
+                "Stock or order records that do not match reality",
+                "Systems and spreadsheets that do not talk to each other",
+                "Reports that take too long to prepare",
+                "Staff repeating the same manual steps every day",
+                "Software that is in place but not serving the operation",
+              ].map((item, i) => (
+                <li
+                  key={item}
+                  className="flex gap-4 py-4 text-sm leading-relaxed text-white/80"
+                >
+                  <span className="w-7 shrink-0 font-semibold tabular-nums text-brand">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </Container>
       </section>
@@ -139,13 +154,15 @@ export default function HomePage() {
             title="How HandzJ can help"
             description="Services organised around outcomes. The right intervention follows the problem — not the other way around."
           />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-4">
             {capabilityAreas.map((area) => (
               <li
                 key={area.title}
-                className="flex flex-col rounded border border-mist bg-white p-5"
+                className="flex flex-col bg-white p-5 sm:p-6"
               >
-                <p className="text-sm font-semibold text-ink">{area.title}</p>
+                <p className="text-sm font-semibold tracking-tight text-ink">
+                  {area.title}
+                </p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/65">
                   {area.description}
                 </p>
@@ -251,6 +268,7 @@ export default function HomePage() {
               as="h2"
               title="Selected work"
               description="Real client websites and HandzJ products. Screenshots show the live work; open a full site where one exists."
+              strike="green"
             />
             <Link
               href="/projects"
