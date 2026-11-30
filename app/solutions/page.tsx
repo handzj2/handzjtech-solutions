@@ -43,6 +43,8 @@ export default function SolutionsPage() {
             as="h1"
             title="Solutions"
             description={company.promise}
+            eyebrow="How we help"
+            strike="green"
           />
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75">
             {company.positioning}

@@ -1,75 +1,43 @@
-# DESIGN SYSTEM — HandzJ Signature DNA
+# DESIGN SYSTEM — HandzJ Signature DNA (site-wide)
 
-## Status
-Official colour DNA and dimensional identity language for HandzJ Tech Solutions
-and product expressions. Official interlocked H/J logo assets in `/public` remain
-authoritative — do not redraw or replace them.
+## Principle
+Consistency means every element belongs to the same design family.
+It does **not** mean every element is green, metallic, or struck through.
+Headings, products, services and controls keep their own character.
 
 ## Master brand
-- **Name:** HandzJ Tech Solutions
-- **Tagline:** We Build Brands. We Power Systems. We Drive Growth.
-- **Logo:** Existing production assets (`logo.png`, `icon-192.png`, favicons).
-  Use `components/brand/BrandMark.tsx` — never invent a substitute monogram in CSS.
+- **Name:** HandzJ Tech Solutions  
+- **Tagline:** We Build Brands. We Power Systems. We Drive Growth.  
+- **Promise:** We make business operations work better.  
+- **Logo:** Official assets in `/public` via `BrandMark` — never redrawn.  
+- **Wordmark:** `ProductWordmark id="handzj"` for designed lettering of the company name.
 
-## Official colour DNA
+## Colour DNA
+Deep Ink `#101820` · Graphite `#263238` · Warm Ivory `#F7F5EF` · Signal Green `#16836A` · Deep Green `#0D5C4A` · Amber `#D99A2B` · Silver materials `#C5CCD3` / `#8A949E`
 
-| Role | Hex | Use |
-|------|-----|-----|
-| Deep Ink | `#101820` | Primary dark foundation |
-| Graphite | `#263238` | Structural surfaces |
-| Warm Ivory | `#F7F5EF` | Light backgrounds / light type on dark |
-| Signal Green | `#16836A` | Brand expression |
-| Deep Green | `#0D5C4A` | Depth / pressed |
-| Amber | `#D99A2B` | Distinctive highlights / strike |
-| Silver | `#C5CCD3` | Material treatment only |
-| Silver deep | `#8A949E` | Metal depth |
+## Typography language
+| Class / component | Role |
+|-------------------|------|
+| `.hj-heading` / `.hj-heading--display` | Page and section titles |
+| `.hj-eyebrow` | Small uppercase labels (sparse) |
+| `SectionHeading` | Shared heading + optional strike + eyebrow |
+| `ProductWordmark` | Product and company designed names |
+| Body | System UI, readable weight |
 
-CSS variables in `app/globals.css`; Tailwind map in `tailwind.config.ts`.
+Strikes are **optional** and content-led — not applied to every heading.
 
-## Typography
-- System UI stack (no external font fetch in V1).
-- Display wordmarks: `.hj-wordmark` — geometric, tight tracking, letter-level colour.
-- Body: readable weights; avoid tracked-out uppercase eyebrows everywhere.
+## Interface DNA
+| Element | Implementation |
+|---------|----------------|
+| Buttons | `Button` variants: primary, secondary, ghost, onDark |
+| Nav | `.hj-nav-link` underline progress on hover |
+| Forms | `.hj-field` |
+| Panels | `.hj-panel` / `.hj-panel--dark` |
+| Progress | `.hj-progress-track` / `.hj-progress-fill` |
+| Surfaces | `.hj-surface-dark` etc. — brand panels only |
 
-## HandzJ Strike
-Reusable device: `components/brand/HandzJStrike.tsx` + `.hj-strike` utilities.
-- Amber — emphasis / transformation
-- Green — progress / solutions
-- Ivory — contrast on dark
-Use sparingly; art-directed, not decorative noise.
-
-## Product wordmarks
-`components/brand/ProductWordmark.tsx` — designed lettering per product:
-- `kazi` (approved treatment; public name still gated)
-- `operations-diagnostic` (working diagnostic feature name)
-- `hz-sente`, `hz-finance`, `hz-pos`
-- `bingo-vintage`, `digital-receipts`
-- `handzj` parent wordmark
-
-SVG exports under `public/brand/` for social / external use:
-- `avatar-hj.svg` — compact HJ monogram for profile images
-- `wordmark-kazi.svg`, `wordmark-operations-diagnostic.svg`
-
-## Dimensional language
-- `.hj-surface-dark` / `.hj-surface-green` / `.hj-surface-metal`
-- Tailwind: `bg-hj-dark`, `bg-hj-green`, `bg-hj-metal`, `shadow-hj-depth`
-Depth is for brand panels and product identity — not every UI control.
-
-## Section rhythm
-Alternate Warm Ivory and Deep Ink sections. Not every block needs a card.
+## 5D standard
+Appearance · Hover · Click · Scroll · Glance — applied via tokens and shared components, not one-off styles.
 
 ## Explicitly avoided
-- Generic SaaS templates, neon gradients, heavy glassmorphism
-- Flat typed product names without wordmark treatment
-- Replacing official logo with generated artwork
-- Uncontrolled 3D on every component
-- Stock photos as fake HandzJ facilities
-
-## Acceptance checks
-1. Looks related to HandzJ without restating the name on every mark  
-2. Name feels designed  
-3. Depth is believable and purposeful  
-4. Typography is strong and readable  
-5. Colour hierarchy is intentional  
-6. Product retains its own personality  
-7. Works in real UI and at small sizes  
+Identical decoration on every block · generic SaaS cards · neon gradients · glassmorphism · fake stats · AI label spam · inventing product names

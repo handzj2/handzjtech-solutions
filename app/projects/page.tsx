@@ -38,7 +38,7 @@ export default function ProjectsPage() {
             as="h1"
             title="Projects"
             description="Client websites and HandzJ product deployments. Load a live preview where the site allows embedding, or open the full site to evaluate the work."
-          />
+           strike="green" />
         </Container>
       </section>
 

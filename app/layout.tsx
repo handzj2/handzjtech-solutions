@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [
       {
-        url: "/logo.png",
+        url: "/brand/logo-handzj-approved.png",
         width: 512,
         height: 512,
         alt: `${company.name} logo`,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: `${company.name} — ${company.tagline}`,
     description: defaultDescription,
-    images: ["/logo.png"],
+    images: ["/brand/logo-handzj-approved.png"],
   },
   icons: {
     icon: [
@@ -91,7 +91,7 @@ function StructuredData() {
     name: company.name,
     description: company.tagline,
     url: siteOrigin,
-    logo: `${siteOrigin}/logo.png`,
+    logo: `${siteOrigin}/brand/logo-handzj-approved.png`,
     email: contact.email,
     telephone: contact.phone.raw,
     sameAs: [],

@@ -16,6 +16,7 @@ import {
 import { diagnosticConfig } from "@/lib/diagnostic";
 import HandzJStrike from "@/components/brand/HandzJStrike";
 import ProductWordmark, { wordmarkIdForProductSlug } from "@/components/brand/ProductWordmark";
+import BrandMark from "@/components/brand/BrandMark";
 
 export const metadata: Metadata = {
   title: {
@@ -48,8 +49,10 @@ export default function HomePage() {
             <div className="system-line mb-6 max-w-[12rem] text-brand" aria-hidden="true">
               <span className="system-line-bar" />
             </div>
-            <p className="text-sm font-medium text-brand">{company.name}</p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <div className="inline-block rounded-md bg-ink px-3 py-2 shadow-hj-depth">
+              <BrandMark variant="lockup" href={null} priority />
+            </div>
+            <h1 className="hj-heading hj-heading--display mt-6 text-3xl text-ink sm:text-4xl lg:text-5xl">
               {company.promise}
             </h1>
             <div className="mt-4">

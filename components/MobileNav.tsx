@@ -14,13 +14,9 @@ export default function MobileNav({ items, cta }: MobileNavProps) {
 
   useEffect(() => {
     if (!open) return;
-
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
+      if (event.key === "Escape") setOpen(false);
     }
-
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open]);
@@ -56,7 +52,7 @@ export default function MobileNav({ items, cta }: MobileNavProps) {
       {open ? (
         <div
           id="mobile-nav-panel"
-          className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-ink px-5 pb-6 pt-2"
+          className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-ink px-5 pb-6 pt-2 shadow-hj-depth"
         >
           <nav aria-label="Mobile">
             <ul className="flex flex-col divide-y divide-white/10">
@@ -65,7 +61,7 @@ export default function MobileNav({ items, cta }: MobileNavProps) {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-[44px] items-center text-base font-medium text-white/90 hover:text-white"
+                    className="flex min-h-[44px] items-center text-base font-medium tracking-tight text-white/90 transition-colors hover:text-brand"
                   >
                     {item.label}
                   </Link>
@@ -76,7 +72,7 @@ export default function MobileNav({ items, cta }: MobileNavProps) {
           <Link
             href={cta.href}
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded bg-brand px-5 text-sm font-medium text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded bg-brand px-5 text-sm font-medium tracking-tight text-white shadow-sm hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {cta.label}
           </Link>

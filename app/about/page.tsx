@@ -3,6 +3,8 @@ import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 import { company, contact, contactLinks } from "@/lib/content";
+import BrandMark from "@/components/brand/BrandMark";
+import HandzJStrike from "@/components/brand/HandzJStrike";
 
 export const metadata: Metadata = {
   title: "About",
@@ -28,9 +30,15 @@ export default function AboutPage() {
           <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true">
             <span className="system-line-bar" />
           </div>
+          <div className="rounded-lg bg-ink p-6 sm:p-8 inline-block shadow-hj-depth">
+            <BrandMark variant="wordmark" href={null} />
+          </div>
+          <div className="mt-6">
+            <HandzJStrike tone="green" angled className="w-14" />
+          </div>
           <SectionHeading
             as="h1"
-            title="About HandzJ Tech"
+            title="About the company"
             description={company.promise}
           />
           <p className="mt-4 max-w-2xl text-base text-ink/80">{company.tagline}</p>

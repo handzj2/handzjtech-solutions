@@ -34,7 +34,7 @@ const STEPS = [
 ] as const;
 
 function fieldClass() {
-  return "mt-2 w-full rounded border border-mist bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
+  return "hj-field";
 }
 
 function labelClass() {
@@ -73,27 +73,27 @@ export default function DiagnosticWizard() {
     setStep(3);
   }
 
-  const handoffText = useMemo(
-    () => (result ? formatAssessmentForHandoff(answers, result) : ""),
-    [result, answers]
-  );
+  function handoffBody(): string {
+    if (!result) return "";
+    return formatAssessmentForHandoff(answers, result);
+  }
 
   const whatsappHref = useMemo(() => {
     if (!result) return `https://wa.me/${contact.whatsapp.raw}`;
-    return `https://wa.me/${contact.whatsapp.raw}?text=${encodeURIComponent(handoffText)}`;
-  }, [result, handoffText]);
+    return `https://wa.me/${contact.whatsapp.raw}?text=${encodeURIComponent(handoffBody())}`;
+  }, [result, answers]);
 
   const mailtoHref = useMemo(() => {
     if (!result) return `mailto:${contact.email}`;
     const subject = encodeURIComponent(
       `${diagnosticConfig.displayName} — ${answers.businessName.trim() || "enquiry"}`
     );
-    const body = encodeURIComponent(handoffText);
+    const body = encodeURIComponent(handoffBody());
     return `mailto:${contact.email}?subject=${subject}&body=${body}`;
-  }, [result, answers.businessName, handoffText]);
+  }, [result, answers]);
 
   return (
-    <div className="rounded border border-mist bg-white">
+    <div className="hj-panel overflow-hidden shadow-sm">
       {/* Progress */}
       <div className="border-b border-mist px-5 py-4 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -105,7 +105,7 @@ export default function DiagnosticWizard() {
           </p>
         </div>
         <div
-          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-mist"
+          className="hj-progress-track mt-3"
           role="progressbar"
           aria-valuenow={step}
           aria-valuemin={1}
@@ -113,7 +113,7 @@ export default function DiagnosticWizard() {
           aria-label="Diagnostic progress"
         >
           <div
-            className="h-full rounded-full bg-brand transition-[width] duration-300"
+            className="hj-progress-fill"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -140,7 +140,7 @@ export default function DiagnosticWizard() {
         {step === 1 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+              <h2 className="hj-heading text-xl text-ink sm:text-2xl">
                 Start with the business problem
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
@@ -223,7 +223,7 @@ export default function DiagnosticWizard() {
         {step === 2 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+              <h2 className="hj-heading text-xl text-ink sm:text-2xl">
                 Understand the business context
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
@@ -390,7 +390,7 @@ export default function DiagnosticWizard() {
         {step === 3 && result && (
           <div className="space-y-8">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+              <h2 className="hj-heading text-xl text-ink sm:text-2xl">
                 Preliminary assessment
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
@@ -487,7 +487,7 @@ export default function DiagnosticWizard() {
         {step === 4 && result && (
           <div className="space-y-8">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+              <h2 className="hj-heading text-xl text-ink sm:text-2xl">
                 Start a conversation with HandzJ
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">

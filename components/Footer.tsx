@@ -12,8 +12,8 @@ export default function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <BrandMark variant="icon" showName href="/" />
-            <p className="mt-3 text-sm leading-relaxed text-white/65">
+            <BrandMark variant="lockup" href="/" className="mb-1" />
+            <p className="mt-4 text-sm leading-relaxed text-white/65">
               {company.promise}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-white/45">
@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Contact</p>
+            <p className="text-sm font-semibold tracking-tight text-white">Contact</p>
             <ul className="mt-3 space-y-2 text-sm text-white/65">
               <li>
                 <a
@@ -57,7 +57,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Legal</p>
+            <p className="text-sm font-semibold tracking-tight text-white">Legal</p>
             <ul className="mt-3 space-y-2 text-sm text-white/65">
               {legalNav.map((item) => (
                 <li key={item.href}>

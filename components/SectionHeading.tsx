@@ -6,7 +6,10 @@ type SectionHeadingProps = {
   description?: string;
   align?: "left" | "center";
   tone?: "light" | "dark";
+  /** Optional signature strike — use sparingly, not on every heading */
   strike?: boolean | "amber" | "green" | "ivory";
+  /** Optional eyebrow label above the title */
+  eyebrow?: string;
 };
 
 export default function SectionHeading({
@@ -16,17 +19,19 @@ export default function SectionHeading({
   align = "left",
   tone = "light",
   strike,
+  eyebrow,
 }: SectionHeadingProps) {
   const Heading = as;
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
   const titleColor = tone === "dark" ? "text-white" : "text-ink";
   const descColor = tone === "dark" ? "text-white/70" : "text-ink/70";
+
   const headingSize =
     as === "h1"
-      ? "text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
+      ? "hj-heading hj-heading--display text-3xl sm:text-4xl lg:text-5xl"
       : as === "h2"
-        ? "text-2xl font-semibold tracking-tight sm:text-3xl"
-        : "text-xl font-semibold tracking-tight sm:text-2xl";
+        ? "hj-heading text-2xl sm:text-3xl"
+        : "hj-heading text-xl sm:text-2xl";
 
   const strikeTone =
     strike === true
@@ -39,6 +44,15 @@ export default function SectionHeading({
 
   return (
     <div className={`max-w-2xl ${alignment}`}>
+      {eyebrow ? (
+        <p
+          className={`hj-eyebrow mb-3 ${
+            tone === "dark" ? "text-brand" : "text-brand"
+          }`}
+        >
+          {eyebrow}
+        </p>
+      ) : null}
       <Heading className={`${headingSize} ${titleColor}`}>{title}</Heading>
       {strikeTone ? (
         <div

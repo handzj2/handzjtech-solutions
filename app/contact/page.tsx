@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BrandMark from "@/components/brand/BrandMark";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
@@ -57,10 +58,14 @@ export default function ContactPage({ searchParams = {} }: ContactPageProps) {
           <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true">
             <span className="system-line-bar" />
           </div>
+          <div className="mb-6 inline-block rounded-md bg-ink px-3 py-2">
+            <BrandMark variant="lockup" href={null} />
+          </div>
           <SectionHeading
             as="h1"
             title="Contact"
             description="Reach us by phone, WhatsApp, or email. A contact form will be added once a processor is confirmed. If you used the Operations Diagnostic, share that summary when you message us."
+            strike="green"
           />
           {contextSummary ? (
             <p className="mt-6 max-w-2xl rounded border border-mist bg-white px-4 py-3 text-sm text-ink">
