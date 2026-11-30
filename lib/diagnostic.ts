@@ -251,7 +251,7 @@ export function buildAssessment(answers: DiagnosticAnswers): AssessmentResult {
     informationStillNeeded.push("List of current tools (spreadsheets, POS, lending software, WhatsApp workflows, etc.)");
   if (!answers.whoAffected.trim())
     informationStillNeeded.push("Which roles are most affected (owners, cashiers, field staff, finance)");
-  if (recommended === "custom-software" || wantsNewSystem)
+  if (wantsNewSystem)
     informationStillNeeded.push("Whether a simpler process or configuration change could meet the need first");
 
   const priorityNotes: string[] = [
