@@ -73,24 +73,24 @@ export default function DiagnosticWizard() {
     setStep(3);
   }
 
-  function handoffBody(): string {
-    if (!result) return "";
-    return formatAssessmentForHandoff(answers, result);
-  }
+  const handoffText = useMemo(
+    () => (result ? formatAssessmentForHandoff(answers, result) : ""),
+    [result, answers]
+  );
 
   const whatsappHref = useMemo(() => {
     if (!result) return `https://wa.me/${contact.whatsapp.raw}`;
-    return `https://wa.me/${contact.whatsapp.raw}?text=${encodeURIComponent(handoffBody())}`;
-  }, [result, answers]);
+    return `https://wa.me/${contact.whatsapp.raw}?text=${encodeURIComponent(handoffText)}`;
+  }, [result, handoffText]);
 
   const mailtoHref = useMemo(() => {
     if (!result) return `mailto:${contact.email}`;
     const subject = encodeURIComponent(
       `${diagnosticConfig.displayName} — ${answers.businessName.trim() || "enquiry"}`
     );
-    const body = encodeURIComponent(handoffBody());
+    const body = encodeURIComponent(handoffText);
     return `mailto:${contact.email}?subject=${subject}&body=${body}`;
-  }, [result, answers]);
+  }, [result, answers.businessName, handoffText]);
 
   return (
     <div className="rounded border border-mist bg-white">
