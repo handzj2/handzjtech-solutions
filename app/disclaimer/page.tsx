@@ -6,6 +6,7 @@ import { contact, contactLinks } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Disclaimer",
   description: "General disclaimer for the HandzJ Tech Solutions website.",
+  alternates: { canonical: "/disclaimer" },
 };
 
 export default function DisclaimerPage() {

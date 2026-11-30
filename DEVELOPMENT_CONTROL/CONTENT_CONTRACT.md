@@ -3,6 +3,10 @@
 ## Verified Content (usable now)
 - Company name: HandzJ Tech Solutions
 - Tagline: We Build Brands. We Power Systems. We Drive Growth.
+- Promise (supporting positioning): We make business operations work better.
+- Positioning: We help businesses solve operational problems, improve the way work gets done, connect their systems and put practical technology to work.
+- Market: Uganda and the wider East African market
+- Signature feature (working name): Business Operations Diagnostic at /diagnostic — product name Kazi not public until approved
 - Phone: 0781909507 / display 0781 909 507
 - WhatsApp: 0757632884 / display 0757 632 884
 - Email: handzj2@gmail.com

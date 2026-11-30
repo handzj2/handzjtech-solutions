@@ -5,6 +5,7 @@
 - /solutions
 - /products
 - /projects
+- /diagnostic
 - /about
 - /contact
 - /privacy-policy
@@ -13,6 +14,12 @@
 - /disclaimer
 - /accessibility
 - /404 (not-found)
+
+
+## Notes on /diagnostic
+Business Operations Diagnostic (working feature name; product name such as
+"Kazi" is not hardcoded). Client-side guided flow with WhatsApp/email handoff.
+No form backend; respects LE-1 contact channel pattern.
 
 ## Conditional Detail Routes (NOT built in Increment 1)
 - /products/bingo-vintage

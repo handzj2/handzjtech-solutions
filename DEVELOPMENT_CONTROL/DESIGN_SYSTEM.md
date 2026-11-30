@@ -1,72 +1,75 @@
-# DESIGN SYSTEM
+# DESIGN SYSTEM — HandzJ Signature DNA
 
 ## Status
-Candidate visual identity established in Phase 5 Increment 4.  
-Official logo, favicon, OG image, and final client-signed brand guide remain PENDING.  
-The palette below is the **authorized candidate** for implementation; it is not yet declared the final official HandzJ Tech brand palette.
+Official colour DNA and dimensional identity language for HandzJ Tech Solutions
+and product expressions. Official interlocked H/J logo assets in `/public` remain
+authoritative — do not redraw or replace them.
 
-## Candidate Palette (Increment 4)
+## Master brand
+- **Name:** HandzJ Tech Solutions
+- **Tagline:** We Build Brands. We Power Systems. We Drive Growth.
+- **Logo:** Existing production assets (`logo.png`, `icon-192.png`, favicons).
+  Use `components/brand/BrandMark.tsx` — never invent a substitute monogram in CSS.
 
-| Role         | Hex       | Use                                              |
-|--------------|-----------|--------------------------------------------------|
-| Deep Ink     | `#101820` | Main dark sections, header/footer, strong text   |
-| Graphite     | `#263238` | Secondary dark surfaces                          |
-| Warm Ivory   | `#F7F5EF` | Main light background                            |
-| Pure White   | `#FFFFFF` | Cards / content surfaces                         |
-| Signal Green | `#16836A` | Primary brand / action colour (candidate)        |
-| Deep Green   | `#0D5C4A` | Hover / pressed states                           |
-| Amber Signal | `#D99A2B` | Small highlights, status accents only            |
-| Mist         | `#E5E8E6` | Borders / dividers                               |
+## Official colour DNA
 
-**Previous provisional teal `#0f766e` is retired.**
+| Role | Hex | Use |
+|------|-----|-----|
+| Deep Ink | `#101820` | Primary dark foundation |
+| Graphite | `#263238` | Structural surfaces |
+| Warm Ivory | `#F7F5EF` | Light backgrounds / light type on dark |
+| Signal Green | `#16836A` | Brand expression |
+| Deep Green | `#0D5C4A` | Depth / pressed |
+| Amber | `#D99A2B` | Distinctive highlights / strike |
+| Silver | `#C5CCD3` | Material treatment only |
+| Silver deep | `#8A949E` | Metal depth |
 
-## Section Rhythm
-The primary identity pattern is alternating light and dark sections:
-
-```
-LIGHT  (Warm Ivory → white content → Signal Green actions)
-────────────
-DARK   (Deep Ink → Graphite surfaces → green structural accents → tiny amber signals)
-────────────
-LIGHT
-────────────
-DARK
-```
-
-Not every section requires a card. Rhythm itself is part of the identity.
-
-## Technical Motif — System Line
-Extremely subtle structural motif used for visual association:
-
-```
-●───────────────●
-       │
-       └─────────●
-```
-
-Thin lines, small connection points, restrained grid/border relationships.  
-Represents Brand → Systems → Automation → Growth without simulating real data diagrams.
+CSS variables in `app/globals.css`; Tailwind map in `tailwind.config.ts`.
 
 ## Typography
-System UI font stack (no external font fetch). One family; weight and size variation for hierarchy.
+- System UI stack (no external font fetch in V1).
+- Display wordmarks: `.hj-wordmark` — geometric, tight tracking, letter-level colour.
+- Body: readable weights; avoid tracked-out uppercase eyebrows everywhere.
 
-## Layout
-- Mobile-first.
-- Tailwind default breakpoints.
-- 4px spacing scale.
-- Content container ~1200–1280px.
-- Responsive grid: 1 → 2 → 3 columns as content requires.
+## HandzJ Strike
+Reusable device: `components/brand/HandzJStrike.tsx` + `.hj-strike` utilities.
+- Amber — emphasis / transformation
+- Green — progress / solutions
+- Ivory — contrast on dark
+Use sparingly; art-directed, not decorative noise.
 
-## Interaction
-- Visible keyboard focus on all interactive elements.
-- Subtle hover states only; no heavy motion.
-- `prefers-reduced-motion` respected.
-- Touch targets ~44px minimum.
+## Product wordmarks
+`components/brand/ProductWordmark.tsx` — designed lettering per product:
+- `kazi` (approved treatment; public name still gated)
+- `operations-diagnostic` (working diagnostic feature name)
+- `hz-sente`, `hz-finance`, `hz-pos`
+- `bingo-vintage`, `digital-receipts`
+- `handzj` parent wordmark
 
-## Explicitly Avoided
-- AI-tech teal / blue / purple palettes
-- Neon gradients, glassmorphism, huge abstract blobs
-- Tracked-out uppercase eyebrow labels on every heading
-- Generic SaaS identical rounded cards with uniform shadow
-- Government-site or generic-fintech aesthetics
-- Fake dashboards, statistics, charts, or client logos
+SVG exports under `public/brand/` for social / external use:
+- `avatar-hj.svg` — compact HJ monogram for profile images
+- `wordmark-kazi.svg`, `wordmark-operations-diagnostic.svg`
+
+## Dimensional language
+- `.hj-surface-dark` / `.hj-surface-green` / `.hj-surface-metal`
+- Tailwind: `bg-hj-dark`, `bg-hj-green`, `bg-hj-metal`, `shadow-hj-depth`
+Depth is for brand panels and product identity — not every UI control.
+
+## Section rhythm
+Alternate Warm Ivory and Deep Ink sections. Not every block needs a card.
+
+## Explicitly avoided
+- Generic SaaS templates, neon gradients, heavy glassmorphism
+- Flat typed product names without wordmark treatment
+- Replacing official logo with generated artwork
+- Uncontrolled 3D on every component
+- Stock photos as fake HandzJ facilities
+
+## Acceptance checks
+1. Looks related to HandzJ without restating the name on every mark  
+2. Name feels designed  
+3. Depth is believable and purposeful  
+4. Typography is strong and readable  
+5. Colour hierarchy is intentional  
+6. Product retains its own personality  
+7. Works in real UI and at small sizes  

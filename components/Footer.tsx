@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/Container";
+import BrandMark from "@/components/brand/BrandMark";
+import HandzJStrike from "@/components/brand/HandzJStrike";
 import { company, contact, contactLinks, legalNav } from "@/lib/content";
 
 export default function Footer() {
@@ -10,10 +12,16 @@ export default function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <p className="text-sm font-semibold text-white">{company.name}</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/65">
+            <BrandMark variant="icon" showName href="/" />
+            <p className="mt-3 text-sm leading-relaxed text-white/65">
+              {company.promise}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-white/45">
               {company.tagline}
             </p>
+            <div className="mt-4">
+              <HandzJStrike tone="amber" className="w-12" />
+            </div>
           </div>
 
           <div>
@@ -62,6 +70,14 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6">
+              <Link
+                href="/diagnostic"
+                className="text-sm font-medium text-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                Operations Diagnostic →
+              </Link>
+            </p>
           </div>
         </div>
 

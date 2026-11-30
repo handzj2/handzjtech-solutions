@@ -6,6 +6,7 @@ import { contact, contactLinks, company } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms for using the HandzJ Tech Solutions website.",
+  alternates: { canonical: "/terms-of-service" },
 };
 
 export default function TermsOfServicePage() {

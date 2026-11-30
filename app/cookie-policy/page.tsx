@@ -6,6 +6,7 @@ import { contact, contactLinks } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "How the HandzJ Tech Solutions website uses cookies.",
+  alternates: { canonical: "/cookie-policy" },
 };
 
 export default function CookiePolicyPage() {

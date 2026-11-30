@@ -8,9 +8,94 @@
 export const company = {
   name: "HandzJ Tech Solutions",
   tagline: "We Build Brands. We Power Systems. We Drive Growth.",
+  /** Customer-facing positioning — supports the tagline; not a replacement brand. */
+  promise: "We make business operations work better.",
+  positioning:
+    "We help businesses solve operational problems, improve the way work gets done, connect their systems and put practical technology to work.",
   serviceModel: "Phone, WhatsApp, email, remote, or arranged on-site.",
-  market: "Serving Uganda, with services able to extend beyond it.",
+  market: "Serving Uganda and the wider East African market, with services able to extend beyond it.",
 };
+
+/**
+ * Capability areas presented as outcomes (not product marketing claims).
+ * Used on home and solutions; tied to existing software + automation inventory.
+ */
+export const capabilityAreas: { title: string; description: string }[] = [
+  {
+    title: "Business operations assessment and improvement",
+    description:
+      "Understand how work actually runs, find the bottlenecks, and define a practical path forward.",
+  },
+  {
+    title: "Business software and operational systems",
+    description:
+      "Lending, loan management, POS and related systems where software is the right intervention.",
+  },
+  {
+    title: "Financial and administrative process solutions",
+    description:
+      "Support for payments, collections, reconciliation and day-to-day administrative work.",
+  },
+  {
+    title: "System integration and data connectivity",
+    description:
+      "Connect tools and records that currently sit in separate places so teams work from the same picture.",
+  },
+  {
+    title: "Workflow automation",
+    description:
+      "Reduce repetitive manual steps in spreadsheets, collections, reconciliation and browser work.",
+  },
+  {
+    title: "Websites and digital customer acquisition",
+    description:
+      "Practical business websites and digital presence that support how you sell and serve customers.",
+  },
+  {
+    title: "Reporting and decision support",
+    description:
+      "Make operational information easier to see and use when decisions depend on it.",
+  },
+  {
+    title: "Implementation and ongoing support",
+    description:
+      "Configure, integrate or improve systems and stay available when operations need follow-through.",
+  },
+];
+
+/** How a customer engages HandzJ — commercial pathway, not pricing. */
+export const engagementSteps: { step: number; title: string; description: string }[] = [
+  {
+    step: 1,
+    title: "Understand the problem",
+    description:
+      "An initial conversation about the business challenge — what is happening, who is affected, and what you want to improve.",
+  },
+  {
+    step: 2,
+    title: "Assess the operation",
+    description:
+      "Where deeper investigation is needed, a paid diagnostic or scoped professional assessment clarifies the real constraints.",
+  },
+  {
+    step: 3,
+    title: "Design the solution",
+    description:
+      "Identify the most practical intervention — process change, configuration, integration, automation, software or a combination.",
+  },
+  {
+    step: 4,
+    title: "Implement",
+    description:
+      "Configure, integrate, develop or improve the systems and processes agreed for the engagement.",
+  },
+  {
+    step: 5,
+    title: "Support and improve",
+    description:
+      "Ongoing support, monitoring and improvements where that is part of the agreed scope.",
+  },
+];
 
 export const contact = {
   phone: { raw: "+256781909507", display: "0781 909 507" },
@@ -31,11 +116,15 @@ export const primaryNav: NavItem[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "/products" },
   { label: "Projects", href: "/projects" },
+  { label: "Diagnostic", href: "/diagnostic" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-export const demoCta: NavItem = { label: "Request a Demo", href: "/contact?intent=demo" };
+export const demoCta: NavItem = {
+  label: "Start a diagnostic",
+  href: "/diagnostic",
+};
 
 export const legalNav: NavItem[] = [
   { label: "Privacy Policy", href: "/privacy-policy" },
@@ -241,12 +330,13 @@ export const projects: Project[] = [
 // LE-1 contextual contact (allowlists + URL builders)
 // ---------------------------------------------------------------------------
 
-/** Approved CTA intents — owner-locked for LE-1. */
+/** Approved CTA intents — owner-locked for LE-1; diagnostic extends assessment. */
 export type ContactIntent =
   | "demo"
   | "product"
   | "automation"
   | "assessment"
+  | "diagnostic"
   | "project"
   | "general";
 
@@ -257,7 +347,8 @@ export const contactIntents: Record<
   demo: { id: "demo", label: "Request a Demo" },
   product: { id: "product", label: "Discuss a Product" },
   automation: { id: "automation", label: "Automate a Process" },
-  assessment: { id: "assessment", label: "Request an Automation Assessment" },
+  assessment: { id: "assessment", label: "Request an Operations Assessment" },
+  diagnostic: { id: "diagnostic", label: "Business Operations Diagnostic" },
   project: { id: "project", label: "Discuss a Project" },
   general: { id: "general", label: "General Enquiry" },
 };

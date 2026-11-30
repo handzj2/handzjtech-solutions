@@ -6,7 +6,18 @@ import { company, contact, contactLinks } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${company.name}.`,
+  description:
+    "About HandzJ Tech Solutions — we make business operations work better through process improvement, practical software, integration and automation in Uganda and East Africa.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About — HandzJ Tech Solutions",
+    description:
+      "Business operations engineering: understand the problem, choose the right intervention, make it work.",
+    url: "/about",
+    type: "website",
+  },
 };
 
 export default function AboutPage() {
@@ -20,8 +31,12 @@ export default function AboutPage() {
           <SectionHeading
             as="h1"
             title="About HandzJ Tech"
-            description={company.tagline}
+            description={company.promise}
           />
+          <p className="mt-4 max-w-2xl text-base text-ink/80">{company.tagline}</p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65">
+            {company.positioning}
+          </p>
         </Container>
       </section>
 
@@ -29,10 +44,11 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-8 sm:grid-cols-3">
             <div className="rounded border border-white/10 bg-ink-soft p-6">
-              <p className="text-sm font-semibold text-white">What we build</p>
+              <p className="text-sm font-semibold text-white">What we do</p>
               <p className="mt-3 text-sm leading-relaxed text-white/65">
-                Lending and business-management software, plus automation for
-                the manual work behind those systems.
+                Help businesses solve operational problems with the right mix of
+                process improvement, software, integration and automation —
+                including lending and business-management systems where they fit.
               </p>
             </div>
             <div className="rounded border border-white/10 bg-ink-soft p-6">

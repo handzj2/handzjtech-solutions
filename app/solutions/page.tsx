@@ -7,14 +7,28 @@ import {
   company,
   products,
   automationCategories,
+  capabilityAreas,
+  engagementSteps,
   buildContactPageHref,
   buildWhatsAppUrl,
 } from "@/lib/content";
+import { diagnosticConfig } from "@/lib/diagnostic";
+import ProductWordmark, { wordmarkIdForProductSlug } from "@/components/brand/ProductWordmark";
 
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Software and automation solutions from HandzJ Tech Solutions: lending platforms, business-management software, and process automation.",
+    "Business operations solutions from HandzJ Tech Solutions: assessment, software, integration, automation and digital systems for SMEs, retail, financial services and agriculture.",
+  alternates: {
+    canonical: "/solutions",
+  },
+  openGraph: {
+    title: "Solutions — HandzJ Tech Solutions",
+    description:
+      "We make business operations work better — process, systems, integration and automation matched to the real problem.",
+    url: "/solutions",
+    type: "website",
+  },
 };
 
 export default function SolutionsPage() {
@@ -28,13 +42,69 @@ export default function SolutionsPage() {
           <SectionHeading
             as="h1"
             title="Solutions"
-            description={`${company.tagline} We work across two areas: software we build, and automation we deliver on top of the systems you already use.`}
+            description={company.promise}
           />
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink/65">
-            Path: identify a problem or capability → see what HandzJ publishes
-            today → start a conversation with context. New verified capabilities
-            can be added later without redesigning this structure.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75">
+            {company.positioning}
           </p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65">
+            We work with businesses that run on a mix of people, spreadsheets,
+            WhatsApp, mobile money and software that may not talk to each other.
+            Bring the operational problem — we help identify whether the next
+            step is process change, configuration, integration, automation,
+            software or a combination.
+          </p>
+          <div className="mt-8">
+            <Button href="/diagnostic">{diagnosticConfig.displayName}</Button>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-mist bg-white py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            as="h2"
+            title="Capability areas"
+            description="Organised by outcome. Existing products and automation categories sit underneath these capabilities."
+          />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {capabilityAreas.map((area) => (
+              <li
+                key={area.title}
+                className="rounded border border-mist bg-ivory p-5"
+              >
+                <p className="text-sm font-semibold text-ink">{area.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                  {area.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="bg-ink py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            as="h2"
+            tone="dark"
+            title="How engagement works"
+            description="No invented prices. Scope and cost follow the actual requirements after we understand the problem."
+          />
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {engagementSteps.map((s) => (
+              <li
+                key={s.step}
+                className="rounded border border-white/10 bg-ink-soft p-5"
+              >
+                <p className="text-xs font-semibold text-brand">Step {s.step}</p>
+                <p className="mt-2 text-sm font-semibold text-white">{s.title}</p>
+                <p className="mt-2 text-xs leading-relaxed text-white/60">
+                  {s.description}
+                </p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
@@ -58,7 +128,17 @@ export default function SolutionsPage() {
                 className="flex flex-col rounded border border-white/10 bg-ink-soft p-6"
               >
                 <p className="text-xs font-medium text-brand">{product.category}</p>
-                <p className="mt-2 text-base font-semibold text-white">{product.name}</p>
+                <div className="mt-2">
+                  {wordmarkIdForProductSlug(product.slug) ? (
+                    <ProductWordmark
+                      id={wordmarkIdForProductSlug(product.slug)!}
+                      size="sm"
+                      surface="dark"
+                    />
+                  ) : (
+                    <p className="text-base font-semibold text-white">{product.name}</p>
+                  )}
+                </div>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/65">
                   {product.summary}
                 </p>

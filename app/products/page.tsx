@@ -9,10 +9,25 @@ import {
   buildWhatsAppUrl,
   buildMailtoUrl,
 } from "@/lib/content";
+import ProductWordmark, {
+  wordmarkIdForProductSlug,
+} from "@/components/brand/ProductWordmark";
+import HandzJStrike from "@/components/brand/HandzJStrike";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Lending, loan management, business-management, and digital receipts software from HandzJ Tech Solutions."
+  description:
+    "HandzJ products: Bingo Vintage, HZ SENTE, HZ Finance, HZ POS, and HandzJ Digital Receipts — lending, loan management, POS, and digital receipts software.",
+  alternates: {
+    canonical: "/products",
+  },
+  openGraph: {
+    title: "Products — HandzJ Tech Solutions",
+    description:
+      "Bingo Vintage, HZ SENTE, HZ Finance, HZ POS, and HandzJ Digital Receipts — lending, loan management, POS, and digital receipts software.",
+    url: "/products",
+    type: "website",
+  },
 };
 
 export default function ProductsPage() {
@@ -37,12 +52,25 @@ export default function ProductsPage() {
             {products.map((product) => (
               <div
                 key={product.slug}
-                className="flex flex-col justify-between rounded border border-white/10 bg-ink-soft p-6 sm:p-8"
+                className="flex flex-col justify-between rounded border border-white/10 bg-ink-soft p-6 shadow-hj-depth sm:p-8"
               >
                 <div>
                   <p className="text-xs font-medium text-brand">{product.category}</p>
-                  <p className="mt-2 text-xl font-semibold text-white">{product.name}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                  <div className="mt-3">
+                    {wordmarkIdForProductSlug(product.slug) ? (
+                      <ProductWordmark
+                        id={wordmarkIdForProductSlug(product.slug)!}
+                        size="md"
+                        surface="dark"
+                      />
+                    ) : (
+                      <p className="text-xl font-semibold text-white">{product.name}</p>
+                    )}
+                  </div>
+                  <div className="mt-3">
+                    <HandzJStrike tone="green" className="w-10" />
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-white/65">
                     {product.summary}
                   </p>
                 </div>

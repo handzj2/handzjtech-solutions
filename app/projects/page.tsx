@@ -13,14 +13,14 @@ import {
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Live client websites and HandzJ product deployments — Runda Technologies, Busia Farmers Supplies, Bingo Vintage, Digital Receipts, HZ SENTE, and HZ Finance.",
+    "Client websites and HandzJ product deployments: Runda Technologies, Busia Farmers Supplies, Bingo Vintage, HandzJ Digital Receipts, HZ SENTE, and HZ Finance.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
     title: "Projects — HandzJ Tech Solutions",
     description:
-      "Live client websites and HandzJ product deployments — Runda Technologies, Busia Farmers Supplies, Bingo Vintage, Digital Receipts, HZ SENTE, and HZ Finance.",
+      "Client websites and HandzJ product deployments: Runda Technologies, Busia Farmers Supplies, Bingo Vintage, Digital Receipts, HZ SENTE, and HZ Finance.",
     url: "/projects",
     type: "website",
   },

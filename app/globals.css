@@ -2,9 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens — candidate palette, Phase 5 Increment 4.
-   See DEVELOPMENT_CONTROL/DESIGN_SYSTEM.md.
-   Signal Green is candidate primary; not final official brand. */
+/* -------------------------------------------------------------------------
+   HandzJ Signature DNA — design tokens
+   Official palette. Logo assets remain the source of truth for the monogram.
+   See DEVELOPMENT_CONTROL/DESIGN_SYSTEM.md
+   ------------------------------------------------------------------------- */
 :root {
   --color-ink: #101820;
   --color-ink-soft: #263238;
@@ -13,6 +15,33 @@
   --color-brand: #16836a;
   --color-brand-dark: #0d5c4a;
   --color-amber: #d99a2b;
+  --color-silver: #c5ccd3;
+  --color-silver-deep: #8a949e;
+  --color-metal-highlight: #e8eef2;
+
+  --shadow-depth-sm: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 8px 24px rgba(16, 24, 32, 0.35);
+  --shadow-depth-md: 0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 16px 40px rgba(16, 24, 32, 0.45);
+  --gradient-metal: linear-gradient(
+    145deg,
+    #e8eef2 0%,
+    #c5ccd3 35%,
+    #8a949e 70%,
+    #b8c0c8 100%
+  );
+  --gradient-surface-dark: linear-gradient(
+    165deg,
+    #263238 0%,
+    #101820 55%,
+    #0a1016 100%
+  );
+  --gradient-surface-green: linear-gradient(
+    165deg,
+    #1a9b7c 0%,
+    #16836a 40%,
+    #0d5c4a 100%
+  );
 }
 
 html {
@@ -37,7 +66,6 @@ body {
   @apply bg-ivory text-ink antialiased;
 }
 
-/* System-line motif — extremely subtle technical identity element */
 .system-line {
   display: flex;
   align-items: center;
@@ -61,7 +89,61 @@ body {
   min-width: 1.5rem;
 }
 
-/* Focus treatment */
+.hj-strike {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  transform-origin: left center;
+  background: currentColor;
+}
+.hj-strike--amber {
+  color: var(--color-amber);
+}
+.hj-strike--green {
+  color: var(--color-brand);
+}
+.hj-strike--ivory {
+  color: var(--color-ivory);
+}
+.hj-strike--angled {
+  transform: rotate(-8deg);
+}
+
+.hj-surface-dark {
+  background: var(--gradient-surface-dark);
+  box-shadow: var(--shadow-depth-sm);
+}
+.hj-surface-green {
+  background: var(--gradient-surface-green);
+  box-shadow: var(--shadow-depth-sm);
+}
+.hj-surface-metal {
+  background: var(--gradient-metal);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-depth-sm);
+}
+
+.hj-wordmark {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+}
+.hj-wordmark span {
+  display: inline-block;
+}
+.hj-wordmark-sub {
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.55em;
+  opacity: 0.75;
+}
+
 .focus-ring {
   @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
 }

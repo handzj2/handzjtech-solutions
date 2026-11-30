@@ -13,7 +13,18 @@ import {
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Reach HandzJ Tech Solutions by phone, WhatsApp, or email.",
+  description:
+    "Contact HandzJ Tech Solutions by phone (0781 909 507), WhatsApp (0757 632 884), or email (handzj2@gmail.com). Request a demo or discuss a product or automation need.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact — HandzJ Tech Solutions",
+    description:
+      "Reach us by phone, WhatsApp, or email. Request a demo or discuss lending software, business systems, or process automation.",
+    url: "/contact",
+    type: "website",
+  },
 };
 
 type ContactPageProps = {
@@ -49,7 +60,7 @@ export default function ContactPage({ searchParams = {} }: ContactPageProps) {
           <SectionHeading
             as="h1"
             title="Contact"
-            description="Reach us directly — a contact form will be added once a processor is confirmed."
+            description="Reach us by phone, WhatsApp, or email. A contact form will be added once a processor is confirmed. If you used the Operations Diagnostic, share that summary when you message us."
           />
           {contextSummary ? (
             <p className="mt-6 max-w-2xl rounded border border-mist bg-white px-4 py-3 text-sm text-ink">

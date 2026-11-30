@@ -6,6 +6,7 @@ import { contact, contactLinks } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Accessibility",
   description: "Accessibility approach for the HandzJ Tech Solutions website.",
+  alternates: { canonical: "/accessibility" },
 };
 
 export default function AccessibilityPage() {
