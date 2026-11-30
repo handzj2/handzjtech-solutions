@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
 import SectionHeading from "@/components/SectionHeading";
@@ -98,6 +99,23 @@ export default function HomePage() {
               </Link>
               .
             </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Brand splash — official HandzJ branding art */}
+      <section className="border-b border-mist bg-ink" aria-label="HandzJ Tech Solutions brand">
+        <Container className="py-10 sm:py-12">
+          <div className="overflow-hidden rounded-lg border border-white/10 shadow-hj-depth">
+            <Image
+              src="/brand/handzj-branding-splash-og.png"
+              alt="HandzJ Tech Solutions — We Build Brands. We Power Systems. We Drive Growth. Software development, web solutions, automation, business solutions, and IT support."
+              width={1200}
+              height={675}
+              className="h-auto w-full object-cover object-center"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              priority
+            />
           </div>
         </Container>
       </section>

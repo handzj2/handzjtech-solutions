@@ -116,13 +116,13 @@ export const primaryNav: NavItem[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "/products" },
   { label: "Projects", href: "/projects" },
-  { label: "Diagnostic", href: "/diagnostic" },
+  { label: "Kazi", href: "/diagnostic" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const demoCta: NavItem = {
-  label: "Start a diagnostic",
+  label: "Start Kazi",
   href: "/diagnostic",
 };
 
@@ -348,7 +348,7 @@ export const contactIntents: Record<
   product: { id: "product", label: "Discuss a Product" },
   automation: { id: "automation", label: "Automate a Process" },
   assessment: { id: "assessment", label: "Request an Operations Assessment" },
-  diagnostic: { id: "diagnostic", label: "Business Operations Diagnostic" },
+  diagnostic: { id: "diagnostic", label: "Kazi — Operations Diagnostic" },
   project: { id: "project", label: "Discuss a Project" },
   general: { id: "general", label: "General Enquiry" },
 };

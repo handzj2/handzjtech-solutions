@@ -10,13 +10,16 @@
 
 export const diagnosticConfig = {
   /** Working feature name — change here when a product name is approved. */
-  displayName: "Business Operations Diagnostic",
-  shortName: "Operations Diagnostic",
+  displayName: "Kazi",
+  shortName: "Kazi",
+  tagline: "Diagnose · Optimise · Transform",
+  descriptor: "by HandzJ",
   /**
-   * Wordmark id for ProductWordmark.
-   * Use "operations-diagnostic" until Kazi is approved, then "kazi".
+   * Wordmark id for ProductWordmark CSS mark; official raster brand art is preferred on page.
    */
-  wordmarkId: "operations-diagnostic" as const,
+  wordmarkId: "kazi" as const,
+  /** Official Kazi brand art */
+  brandImage: "/brand/kazi-branding-dark-web.png",
   intro:
     "Something in your business isn't working as it should? Let's understand what's happening and identify a practical way forward.",
   disclaimer:
@@ -307,7 +310,7 @@ export function formatAssessmentForHandoff(
   return [
     "Hello HandzJ Tech,",
     "",
-    "I completed the Business Operations Diagnostic on your website. Summary:",
+    "I completed the Kazi diagnostic (by HandzJ) on your website. Summary:",
     "",
     `Business: ${answers.businessName.trim() || "Not provided"}`,
     `Industry: ${industryLabel}`,
