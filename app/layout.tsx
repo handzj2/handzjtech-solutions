@@ -85,55 +85,63 @@ export const metadata: Metadata = {
 
 /** Organization + WebSite structured data — verified facts only. */
 function StructuredData() {
-  const organization = {
+  const organizationId = `${siteOrigin}/#organization`;
+
+  const graph = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: company.name,
-    description: company.tagline,
-    url: siteOrigin,
-    logo: `${siteOrigin}/brand/logo-handzj-approved.png`,
-    email: contact.email,
-    telephone: contact.phone.raw,
-    sameAs: [],
-    contactPoint: [
+    "@graph": [
       {
-        "@type": "ContactPoint",
+        "@type": "Organization",
+        "@id": organizationId,
+        name: company.name,
+        description:
+          "Business software, websites and workflow automation for organisations in Uganda.",
+        url: siteOrigin,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteOrigin}/brand/logo-handzj-approved.png`,
+          width: 512,
+          height: 512,
+        },
+        email: contact.email,
         telephone: contact.phone.raw,
-        contactType: "customer service",
-        availableLanguage: ["English"],
+        sameAs: [
+          "https://www.linkedin.com/in/handz-j-452164436/",
+          "https://www.facebook.com/profile.php?id=61585221091857",
+        ],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: contact.phone.raw,
+            contactType: "customer service",
+            availableLanguage: ["English"],
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            url: `https://wa.me/${contact.whatsapp.raw}`,
+            availableLanguage: ["English"],
+          },
+        ],
       },
       {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        url: `https://wa.me/${contact.whatsapp.raw}`,
-        availableLanguage: ["English"],
+        "@type": "WebSite",
+        "@id": `${siteOrigin}/#website`,
+        name: company.name,
+        description: company.tagline,
+        url: siteOrigin,
+        publisher: {
+          "@id": organizationId,
+        },
       },
     ],
   };
 
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: company.name,
-    description: company.tagline,
-    url: siteOrigin,
-    publisher: {
-      "@type": "Organization",
-      name: company.name,
-    },
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+    />
   );
 }
 
