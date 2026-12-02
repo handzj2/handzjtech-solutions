@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HandzJMotion from "@/components/HandzJMotion";
 import NeedHelp from "@/components/NeedHelp";
+import TabFX from "@/components/TabFX";
 import { company, contact } from "@/lib/content";
 import { siteOrigin, googleSiteVerification } from "@/lib/site";
 
@@ -62,6 +63,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      // SVG favicon first — TabFX swaps this href for the animated sequence
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -167,6 +170,7 @@ export default function RootLayout({
         <Footer />
         {/* Need Help — floating CTA, closed by default, present on every page */}
         <NeedHelp />
+        <TabFX />
       </body>
     </html>
   );

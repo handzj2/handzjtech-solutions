@@ -59,20 +59,31 @@ export default function NeedHelpPanel({ onClose }: NeedHelpPanelProps) {
   }, [onClose]);
 
   const selectCategory = useCallback((id: CategoryId) => {
-    setJourney(prev => ({ ...prev, category: id, followUps: [], timestamp: new Date().toISOString() }));
+    const next = { ...emptyJourney(), category: id, timestamp: new Date().toISOString() };
+    setJourney(next);
+    // Persist to sessionStorage so TabFX can detect an enquiry in progress
+    try { sessionStorage.setItem("hj.needhelp.v1", JSON.stringify(next)); } catch { /* ignore */ }
     setStep(id === "something-else" ? "description" : "follow-up");
   }, []);
 
   const toggleFollowUp = useCallback((id: string) => {
-    setJourney(prev => ({
-      ...prev,
-      followUps: prev.followUps.includes(id)
-        ? prev.followUps.filter(f => f !== id)
-        : [...prev.followUps, id],
-    }));
+    setJourney(prev => {
+      const next = {
+        ...prev,
+        followUps: prev.followUps.includes(id)
+          ? prev.followUps.filter(f => f !== id)
+          : [...prev.followUps, id],
+      };
+      try { sessionStorage.setItem("hj.needhelp.v1", JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
   }, []);
 
-  const restart = useCallback(() => { setJourney(emptyJourney()); setStep("categories"); }, []);
+  const restart = useCallback(() => {
+    setJourney(emptyJourney());
+    setStep("categories");
+    try { sessionStorage.removeItem("hj.needhelp.v1"); } catch { /* ignore */ }
+  }, []);
   const isSomethingElse = journey.category === "something-else";
   const currentFollowUps = journey.category ? followUpOptions[journey.category] : [];
   const whatsappUrl = buildWhatsAppEnquiry(journey);
