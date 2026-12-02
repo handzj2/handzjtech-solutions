@@ -166,8 +166,13 @@ body {
 
 /* -------------------------------------------------------------------------
    7. Navigation — underline draw (D2)
+   
+   Two variants:
+   .hj-nav-link       — green underline (body/footer nav)
+   .hj-nav-link-lime  — lime underline (header nav per design spec)
    ------------------------------------------------------------------------- */
-.hj-nav-link {
+.hj-nav-link,
+.hj-nav-link-lime {
   position:    relative;
   font-size:   0.875rem;
   font-weight: 500;
@@ -176,9 +181,13 @@ body {
   padding-bottom: 2px;
 }
 .hj-nav-link:hover,
-.hj-nav-link:focus-visible {
+.hj-nav-link:focus-visible,
+.hj-nav-link-lime:hover,
+.hj-nav-link-lime:focus-visible {
   color: #fff;
 }
+
+/* Green underline — body nav */
 .hj-nav-link::after {
   content:      "";
   position:     absolute;
@@ -195,7 +204,26 @@ body {
 .hj-nav-link.hj-nav-active::after {
   right: 0;
 }
-.hj-nav-link.hj-nav-active {
+.hj-nav-link.hj-nav-active { color: #fff; }
+
+/* Lime underline — header nav */
+.hj-nav-link-lime::after {
+  content:      "";
+  position:     absolute;
+  left:         0;
+  right:        100%;
+  bottom:       -4px;
+  height:       2px;
+  background:   #BFFF00;
+  transition:   right 0.22s var(--ease-hj);
+  border-radius: 1px;
+}
+.hj-nav-link-lime:hover::after,
+.hj-nav-link-lime:focus-visible::after,
+.hj-nav-link-lime[data-active="true"]::after {
+  right: 0;
+}
+.hj-nav-link-lime[data-active="true"] {
   color: #fff;
 }
 
@@ -392,7 +420,7 @@ body {
    12. Scroll progress bar — D4
    
    data-hj-progress on a fixed element.
-   transform: scaleX() driven by HandzJMotion.tsx.
+   Lime colour per header spec: "Lime progress line".
    ------------------------------------------------------------------------- */
 [data-hj-progress] {
   position:         fixed;
@@ -400,10 +428,11 @@ body {
   left:             0;
   right:            0;
   height:           2px;
-  background:       linear-gradient(90deg, var(--color-brand) 0%, var(--color-amber) 100%);
+  background:       #BFFF00;
   transform:        scaleX(0);
   transform-origin: left center;
   z-index:          200;
+  box-shadow:       0 0 6px rgba(191, 255, 0, 0.5);
 }
 
 /* -------------------------------------------------------------------------

@@ -2,7 +2,21 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  safelist: [
+    // Accent colour classes used in dynamically-composed strings
+    "bg-brand-orange", "bg-brand-lime", "bg-brand-amber",
+    "text-brand-orange", "text-brand-lime", "text-brand-amber",
+    "text-ink-deep", "bg-ink-deep", "bg-ink-soft",
+  ],
   theme: {
+    screens: {
+      xs: "400px",
+      sm: "640px",
+      md: "768px",
+      lg: "1024px",
+      xl: "1280px",
+      "2xl": "1536px",
+    },
     extend: {
       colors: {
         ink: {
