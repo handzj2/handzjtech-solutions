@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   categories,
   followUpOptions,
@@ -28,6 +29,74 @@ const STEP_NUMBERS: Record<Step, number> = {
 };
 
 const TOTAL_STEPS = 3;
+
+/* ── Category icon config — static, defined once outside component ──────── */
+type CatIconConfig = {
+  bg: string;    // icon square background colour
+  stroke: string; // icon stroke/fill colour (passed as CSS currentColor)
+  paths: ReactNode; // SVG children — branded handzj icons
+};
+
+const CAT_ICONS: Record<string, CatIconConfig> = {
+  website: {
+    bg: "#101820", stroke: "#16836A", // Deep Ink + Signal Green
+    paths: ( // hj-build — building blocks
+      <>
+        <rect x="8" y="3" width="8" height="7" rx="1" />
+        <rect x="3" y="14" width="8" height="7" rx="1" />
+        <rect x="13" y="14" width="8" height="7" rx="1" />
+      </>
+    ),
+  },
+  software: {
+    bg: "#263238", stroke: "#D99A2B", // Graphite + Amber
+    paths: ( // hj-power — lightning bolt
+      <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+    ),
+  },
+  automation: {
+    bg: "#0D5C4A", stroke: "#F7F5EF", // Deep Green + Ivory
+    paths: ( // hj-growth — rising arrow chart
+      <>
+        <path d="M3 17l6-6 4 4 8-8" />
+        <path d="M15 7h6v6" />
+      </>
+    ),
+  },
+  integration: {
+    bg: "#101820", stroke: "#FF8C00", // Deep Ink + Sunset Orange
+    paths: ( // hj-diagnostic — clipboard with pulse line
+      <>
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <rect x="9" y="2" width="6" height="4" rx="1" />
+        <path d="M8 14h2.5l1.5-3 2 6 1.5-3H16" />
+      </>
+    ),
+  },
+  process: {
+    bg: "#263238", stroke: "#16836A", // Graphite + Signal Green
+    paths: ( // hj-resume — circular arrow with play
+      <>
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M10 8.5v7l5.5-3.5z" />
+      </>
+    ),
+  },
+  "something-else": {
+    bg: "#D99A2B", stroke: "#101820", // Amber + Deep Ink
+    paths: ( // hj-help — life buoy
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M4.93 4.93l4.24 4.24" />
+        <path d="M14.83 9.17l4.24-4.24" />
+        <path d="M14.83 14.83l4.24 4.24" />
+        <path d="M9.17 14.83l-4.24 4.24" />
+      </>
+    ),
+  },
+};
 
 type NeedHelpPanelProps = {
   onClose: () => void;
@@ -135,78 +204,53 @@ export default function NeedHelpPanel({ onClose }: NeedHelpPanelProps) {
         {step === "categories" && (
           <ul className="nh-list" role="list">
             {categories.map((cat) => {
-              // DNA colour assignments — icon square bg + icon stroke colour
-              const iconStyles: Record<string, { bg: string; color: string }> = {
-                website:          { bg: "#101820", color: "#16836A" }, // Ink + Signal Green
-                software:         { bg: "#263238", color: "#D99A2B" }, // Graphite + Amber
-                automation:       { bg: "#0D5C4A", color: "#F7F5EF" }, // Deep Green + Ivory
-                integration:      { bg: "#101820", color: "#FF8C00" }, // Ink + Orange
-                process:          { bg: "#263238", color: "#16836A" }, // Graphite + Signal Green
-                "something-else": { bg: "#D99A2B", color: "#101820" }, // Amber + Ink
-              };
-              const style = iconStyles[cat.id] ?? { bg: "#101820", color: "#16836A" };
-
-              // Branded icon paths from handzj-icons.svg — one per category
-              const iconPaths: Record<string, React.ReactNode> = {
-                website: ( // hj-build — building blocks
-                  <>
-                    <rect x="8" y="3" width="8" height="7" rx="1"/>
-                    <rect x="3" y="14" width="8" height="7" rx="1"/>
-                    <rect x="13" y="14" width="8" height="7" rx="1"/>
-                  </>
-                ),
-                software: ( // hj-power — lightning bolt
-                  <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
-                ),
-                automation: ( // hj-growth — rising arrow
-                  <>
-                    <path d="M3 17l6-6 4 4 8-8"/>
-                    <path d="M15 7h6v6"/>
-                  </>
-                ),
-                integration: ( // hj-diagnostic — clipboard with pulse
-                  <>
-                    <rect x="5" y="4" width="14" height="17" rx="2"/>
-                    <rect x="9" y="2" width="6" height="4" rx="1"/>
-                    <path d="M8 14h2.5l1.5-3 2 6 1.5-3H16"/>
-                  </>
-                ),
-                process: ( // hj-resume — circular arrow with play
-                  <>
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                    <path d="M3 3v5h5"/>
-                    <path d="M10 8.5v7l5.5-3.5z"/>
-                  </>
-                ),
-                "something-else": ( // hj-help — life buoy
-                  <>
-                    <circle cx="12" cy="12" r="10"/>
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M4.93 4.93l4.24 4.24"/>
-                    <path d="M14.83 9.17l4.24-4.24"/>
-                    <path d="M14.83 14.83l4.24 4.24"/>
-                    <path d="M9.17 14.83l-4.24 4.24"/>
-                  </>
-                ),
-              };
-
+              const cfg = CAT_ICONS[cat.id] ?? CAT_ICONS["something-else"];
               return (
-              <li key={cat.id}>
-                <button type="button" onClick={() => selectCategory(cat.id)} className="nh-cat-btn group">
-                  <span className="nh-cat-icon" style={{ background: style.bg, color: style.color }} aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      {iconPaths[cat.id]}
+                <li key={cat.id}>
+                  <button
+                    type="button"
+                    onClick={() => selectCategory(cat.id)}
+                    className="nh-cat-btn group"
+                  >
+                    {/* Icon square — bg and stroke from DNA colour config */}
+                    <span
+                      className="nh-cat-icon"
+                      style={{ background: cfg.bg, color: cfg.stroke }}
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {cfg.paths}
+                      </svg>
+                    </span>
+                    <span className="nh-cat-text">
+                      <span className="nh-cat-label">{cat.label}</span>
+                      <span className="nh-cat-desc">{cat.description}</span>
+                    </span>
+                    <svg
+                      className="nh-chevron"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9 18l6-6-6-6" />
                     </svg>
-                  </span>
-                  <span className="nh-cat-text">
-                    <span className="nh-cat-label">{cat.label}</span>
-                    <span className="nh-cat-desc">{cat.description}</span>
-                  </span>
-                  <svg className="nh-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M9 18l6-6-6-6"/>
-                  </svg>
-                </button>
-              </li>
+                  </button>
+                </li>
               );
             })}
 

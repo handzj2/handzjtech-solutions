@@ -752,9 +752,7 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   width: 2rem;
   height: 2rem;
   border-radius: 0.4rem;
-  /* Base: Deep Ink with Signal Green icon — overridden per-category inline */
-  background: #101820;
-  color: #16836A;
+  /* bg and color are set per-category via inline style */
 }
 
 .nh-cat-text { flex: 1; min-width: 0; }
