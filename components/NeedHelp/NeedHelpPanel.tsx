@@ -92,10 +92,10 @@ export default function NeedHelpPanel({ onClose }: NeedHelpPanelProps) {
               <span className="nh-eyebrow-sep">·</span>
               {STEP_LABELS[step]}
             </p>
-            {/* Progress bar — three segments */}
+            {/* Progress bar — done=amber, current=green, pending=grey */}
             <div className="nh-progress-bar" role="progressbar" aria-valuenow={stepNum} aria-valuemin={1} aria-valuemax={TOTAL_STEPS} aria-label={`Step ${stepNum} of ${TOTAL_STEPS}`}>
               {[1, 2, 3].map(n => (
-                <div key={n} className={`nh-progress-seg ${n <= stepNum ? "nh-progress-seg--on" : ""}`} />
+                <div key={n} className={`nh-progress-seg ${n < stepNum ? "nh-progress-seg--done" : n === stepNum ? "nh-progress-seg--on" : ""}`} />
               ))}
             </div>
             <h2 id="nh-title" className="nh-panel-title">
@@ -123,10 +123,21 @@ export default function NeedHelpPanel({ onClose }: NeedHelpPanelProps) {
         {/* STEP 1: Category list */}
         {step === "categories" && (
           <ul className="nh-list" role="list">
-            {categories.map(cat => (
+            {categories.map((cat, idx) => {
+              // Each icon square gets a distinct palette colour — deliberate assignment
+              const iconStyles: Record<string, { bg: string; color: string }> = {
+                website:        { bg: "#101820", color: "#16836A" }, // Ink + Signal Green
+                software:       { bg: "#263238", color: "#D99A2B" }, // Graphite + Amber
+                automation:     { bg: "#0D5C4A", color: "#F7F5EF" }, // Deep Green + Ivory
+                integration:    { bg: "#101820", color: "#FF8C00" }, // Ink + Orange
+                process:        { bg: "#263238", color: "#16836A" }, // Graphite + Signal Green
+                "something-else": { bg: "#D99A2B", color: "#101820" }, // Amber + Ink
+              };
+              const style = iconStyles[cat.id] ?? { bg: "#101820", color: "#16836A" };
+              return (
               <li key={cat.id}>
                 <button type="button" onClick={() => selectCategory(cat.id)} className="nh-cat-btn group">
-                  <span className="nh-cat-icon" aria-hidden="true">
+                  <span className="nh-cat-icon" style={{ background: style.bg, color: style.color }} aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       <path d={cat.icon}/>
                     </svg>
@@ -140,7 +151,8 @@ export default function NeedHelpPanel({ onClose }: NeedHelpPanelProps) {
                   </svg>
                 </button>
               </li>
-            ))}
+              );
+            })}
 
             {/* Not sure section */}
             <li>

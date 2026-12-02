@@ -511,17 +511,22 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
 }
 
 
+
 /* =========================================================================
    Need Help — Interactive CTA Panel
-   Matches the approved prototype design exactly:
-   - Light (ivory) panel background
-   - Step progress bar
-   - Dark icon squares
-   - Chevron category rows
-   - Fixed bottom-right trigger + panel anchored above it
+   All 8 HandzJ colours applied with deliberate intent:
+   
+   Deep Ink      #101820  — panel body bg, icon squares, text
+   Graphite      #263238  — trigger bg, header bg, footer bg
+   Warm Ivory    #F7F5EF  — panel light surface, category row bg
+   Signal Green  #16836A  — eyebrow, progress bar, checkmarks, review keys, links
+   Deep Green    #0D5C4A  — hover deepening on green elements
+   Amber         #D99A2B  — progress bar accent, selected state border, "not sure" label
+   Sunset Orange #FF8C00  — WhatsApp send button (decisive action)
+   Acid Lime     #BFFF00  — trigger border on open/hover, focus rings, trigger dot
    ========================================================================= */
 
-/* Root — fixed bottom-right stack */
+/* ── Root — fixed bottom-right ─────────────────────────────────────────── */
 .nh-root {
   position: fixed;
   bottom: 1.5rem;
@@ -534,48 +539,65 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
 }
 
 /* ── Trigger button ─────────────────────────────────────────────────────── */
+/* Graphite (#263238) base — distinctive, not pure ink */
 .nh-trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.5rem 0.875rem;
   border-radius: 999px;
-  background: var(--color-ink);
-  border: 1px solid rgba(255,255,255,0.14);
+  background: #263238;
+  border: 1.5px solid rgba(255,255,255,0.1);
   color: rgba(255,255,255,0.9);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05) inset;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05) inset;
   transition: background 0.15s ease, border-color 0.15s ease,
               transform 0.18s var(--ease-hj), box-shadow 0.18s var(--ease-hj);
   white-space: nowrap;
+  position: relative;
 }
+
+/* Acid Lime dot — small persistent accent on the trigger */
+.nh-trigger::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #BFFF00;
+  border: 1.5px solid #263238;
+  transition: opacity 0.15s ease;
+}
+.nh-trigger--open::after { opacity: 0; }
+
 .nh-trigger:hover {
-  background: var(--color-ink-soft);
-  border-color: rgba(191,255,0,0.4);
+  background: #101820;
+  border-color: rgba(191,255,0,0.5);  /* Lime on hover */
   transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05) inset;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.05) inset;
 }
 .nh-trigger:active { transform: translateY(0) scale(0.97); transition-duration: 0.06s; }
-.nh-trigger:focus-visible { outline: 2px solid #BFFF00; outline-offset: 3px; }
+.nh-trigger:focus-visible { outline: 2px solid #BFFF00; outline-offset: 3px; } /* Lime focus */
 .nh-trigger--open {
-  background: var(--color-ink-soft);
+  background: #101820;
   border-color: rgba(191,255,0,0.4);
 }
 
-/* One-time gentle pulse to draw attention */
+/* One pulse on first view */
 @keyframes nh-pulse {
-  0%   { box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 0 0 0 rgba(22,131,106,0.5); }
-  60%  { box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 0 0 7px rgba(22,131,106,0); }
-  100% { box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 0 0 0 rgba(22,131,106,0); }
+  0%   { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 0 rgba(22,131,106,0.5); }
+  60%  { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 7px rgba(22,131,106,0); }
+  100% { box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 0 rgba(22,131,106,0); }
 }
 .nh-trigger:not(.nh-trigger--open) { animation: nh-pulse 2.4s ease 2.5s 1; }
 @media (prefers-reduced-motion: reduce) { .nh-trigger { animation: none !important; } }
 
-/* ── Panel ──────────────────────────────────────────────────────────────── */
-/* Light ivory surface matching the prototype */
+/* ── Panel shell ────────────────────────────────────────────────────────── */
 .nh-panel {
   width: min(340px, calc(100vw - 2rem));
   max-height: min(560px, calc(100dvh - 7rem));
@@ -583,8 +605,8 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   flex-direction: column;
   border-radius: 0.625rem;
   background: var(--color-ivory);
-  border: 1px solid rgba(16,24,32,0.12);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 6px 20px rgba(0,0,0,0.15);
+  border: 1px solid rgba(16,24,32,0.14);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 6px 20px rgba(0,0,0,0.12);
   overflow: hidden;
   animation: nh-in 0.2s var(--ease-hj) both;
 }
@@ -594,24 +616,28 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
 }
 @media (prefers-reduced-motion: reduce) { .nh-panel { animation: none; } }
 
-/* Panel sections */
+/* Header — Graphite (#263238) background, not ivory */
 .nh-panel-header {
-  padding: 1rem 1rem 0.75rem;
-  border-bottom: 1px solid rgba(16,24,32,0.08);
+  padding: 0.875rem 1rem 0.75rem;
+  border-bottom: 1px solid rgba(16,24,32,0.1);
   flex-shrink: 0;
-  background: var(--color-ivory);
+  background: #263238;
 }
+
+/* Body — Ivory */
 .nh-panel-body {
   flex: 1;
   overflow-y: auto;
-  padding: 0.75rem 0.75rem;
+  padding: 0.75rem;
   overscroll-behavior: contain;
   background: var(--color-ivory);
   scrollbar-width: thin;
-  scrollbar-color: rgba(16,24,32,0.12) transparent;
+  scrollbar-color: rgba(16,24,32,0.15) transparent;
 }
 .nh-panel-body::-webkit-scrollbar { width: 3px; }
-.nh-panel-body::-webkit-scrollbar-thumb { background: rgba(16,24,32,0.14); border-radius: 2px; }
+.nh-panel-body::-webkit-scrollbar-thumb { background: rgba(16,24,32,0.15); border-radius: 2px; }
+
+/* Footer — white, slightly elevated from body */
 .nh-panel-footer {
   padding: 0.75rem 1rem 0.875rem;
   border-top: 1px solid rgba(16,24,32,0.08);
@@ -620,20 +646,23 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
 }
 
 /* ── Header typography ──────────────────────────────────────────────────── */
+
+/* Signal Green eyebrow */
 .nh-eyebrow {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-brand);
+  color: #16836A;
   display: flex;
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.5rem;
 }
-.nh-eyebrow-sep { color: rgba(16,24,32,0.3); font-weight: 400; }
+.nh-eyebrow-sep { color: rgba(255,255,255,0.3); font-weight: 400; }
 
-/* Three-segment progress bar */
+/* Three-segment progress bar:
+   Active segments: Signal Green with Amber accent on completed segments */
 .nh-progress-bar {
   display: flex;
   gap: 3px;
@@ -643,26 +672,30 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   flex: 1;
   height: 3px;
   border-radius: 2px;
-  background: rgba(16,24,32,0.1);
-  transition: background-color 0.25s ease;
+  background: rgba(255,255,255,0.15);
+  transition: background-color 0.3s ease;
 }
-.nh-progress-seg--on { background: var(--color-brand); }
+/* Current step: Signal Green */
+.nh-progress-seg--on { background: #16836A; }
+/* Completed steps (past): Amber — only applies when segment < current step */
+.nh-progress-seg--done { background: #D99A2B; }
 
+/* Panel title — white on graphite header */
 .nh-panel-title {
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: var(--color-ink);
+  color: #fff;
 }
 .nh-panel-intro {
   margin-top: 0.25rem;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: rgba(16,24,32,0.6);
+  color: rgba(255,255,255,0.6);
 }
 
-/* ── Close button ───────────────────────────────────────────────────────── */
+/* ── Close button — on graphite header ─────────────────────────────────── */
 .nh-close-btn {
   flex-shrink: 0;
   display: inline-flex;
@@ -671,19 +704,23 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 0.3rem;
-  border: 1px solid rgba(16,24,32,0.12);
-  background: #fff;
-  color: rgba(16,24,32,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6);
   cursor: pointer;
   transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
-.nh-close-btn:hover { color: var(--color-ink); background: var(--color-mist); }
-.nh-close-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.nh-close-btn:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.25);
+}
+/* Lime focus ring on close */
+.nh-close-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
 
-/* ── List and rows ──────────────────────────────────────────────────────── */
+/* ── Category list ──────────────────────────────────────────────────────── */
 .nh-list { display: flex; flex-direction: column; gap: 0.25rem; }
 
-/* Category button — matches prototype: dark icon square, label+desc, chevron */
 .nh-cat-btn {
   width: 100%;
   display: flex;
@@ -695,18 +732,18 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   background: #fff;
   cursor: pointer;
   text-align: left;
-  transition: background 0.12s ease, border-color 0.12s ease,
-              transform 0.15s var(--ease-hj);
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.15s var(--ease-hj);
 }
 .nh-cat-btn:hover {
-  background: var(--color-mist);
-  border-color: rgba(16,24,32,0.08);
+  background: #f0f4f2;              /* Slight green tint on hover */
+  border-color: rgba(22,131,106,0.2);
   transform: translateX(2px);
 }
 .nh-cat-btn:active { transform: translateX(1px); transition-duration: 0.06s; }
-.nh-cat-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+/* Lime focus ring */
+.nh-cat-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 1px; border-radius: 0.4rem; }
 
-/* Dark icon square — matches prototype */
+/* Each icon square uses a colour from the palette — deliberate assignment */
 .nh-cat-icon {
   flex-shrink: 0;
   display: flex;
@@ -715,8 +752,9 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   width: 2rem;
   height: 2rem;
   border-radius: 0.4rem;
-  background: var(--color-ink);
-  color: var(--color-brand);
+  /* Base: Deep Ink with Signal Green icon — overridden per-category inline */
+  background: #101820;
+  color: #16836A;
 }
 
 .nh-cat-text { flex: 1; min-width: 0; }
@@ -726,7 +764,10 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   font-weight: 600;
   color: var(--color-ink);
   line-height: 1.3;
+  transition: color 0.12s ease;
 }
+.nh-cat-btn:hover .nh-cat-label { color: #0D5C4A; } /* Deep Green on hover */
+
 .nh-cat-desc {
   display: block;
   font-size: 0.75rem;
@@ -734,29 +775,28 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   margin-top: 0.1rem;
   line-height: 1.3;
 }
-
 .nh-chevron {
   flex-shrink: 0;
-  color: rgba(16,24,32,0.3);
+  color: rgba(16,24,32,0.25);
   transition: color 0.12s ease, transform 0.12s ease;
 }
 .nh-cat-btn:hover .nh-chevron {
-  color: var(--color-brand);
+  color: #16836A;      /* Signal Green arrow on hover */
   transform: translateX(2px);
 }
 
-/* ── "Not sure" section ─────────────────────────────────────────────────── */
+/* ── "Not sure" section — Amber accent ─────────────────────────────────── */
 .nh-notsure {
-  margin-top: 0.25rem;
+  margin-top: 0.375rem;
   padding: 0.625rem 0.75rem;
   border-radius: 0.4rem;
-  border: 1px dashed rgba(16,24,32,0.15);
-  background: rgba(16,24,32,0.03);
+  border: 1px solid rgba(217,154,43,0.3);    /* Amber border */
+  background: rgba(217,154,43,0.05);          /* Amber tint */
 }
 .nh-notsure-title {
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-ink);
+  font-weight: 700;
+  color: #D99A2B;                             /* Amber label */
   margin-bottom: 0.2rem;
 }
 .nh-notsure-body {
@@ -782,17 +822,25 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   text-align: left;
   transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
 }
-.nh-opt-btn:hover { background: var(--color-mist); border-color: rgba(16,24,32,0.15); color: var(--color-ink); }
-.nh-opt-btn--on {
-  background: rgba(22,131,106,0.08);
-  border-color: rgba(22,131,106,0.35);
+.nh-opt-btn:hover {
+  background: #f0f4f2;
+  border-color: rgba(22,131,106,0.25);
   color: var(--color-ink);
 }
-.nh-opt-btn--on:hover { background: rgba(22,131,106,0.13); }
-.nh-opt-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+/* Selected — Signal Green tint + Amber left accent */
+.nh-opt-btn--on {
+  background: rgba(22,131,106,0.07);
+  border-color: rgba(22,131,106,0.4);
+  border-left: 2.5px solid #D99A2B;          /* Amber left indicator */
+  color: var(--color-ink);
+  padding-left: calc(0.625rem - 1.5px);      /* Compensate for wider left border */
+}
+.nh-opt-btn--on:hover { background: rgba(22,131,106,0.12); }
+/* Lime focus ring */
+.nh-opt-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 1px; }
 .nh-opt-label { flex: 1; }
 
-/* Check indicator */
+/* Green check indicator */
 .nh-check {
   flex-shrink: 0;
   width: 1rem;
@@ -804,9 +852,13 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   justify-content: center;
   transition: background 0.1s ease, border-color 0.1s ease;
 }
-.nh-check--on { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.nh-check--on {
+  background: #16836A;              /* Signal Green check */
+  border-color: #16836A;
+  color: #fff;
+}
 
-/* ── Hints, fields, labels ──────────────────────────────────────────────── */
+/* ── Fields ─────────────────────────────────────────────────────────────── */
 .nh-hint { font-size: 0.75rem; color: rgba(16,24,32,0.5); line-height: 1.5; }
 .nh-field-label {
   display: block;
@@ -830,11 +882,16 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
 .nh-textarea::placeholder { color: rgba(16,24,32,0.3); }
-.nh-textarea:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 2px rgba(22,131,106,0.15); }
+.nh-textarea:focus {
+  outline: none;
+  border-color: #16836A;
+  box-shadow: 0 0 0 2px rgba(22,131,106,0.15);
+}
 
 /* ── Review card ────────────────────────────────────────────────────────── */
 .nh-review-card {
   border: 1px solid rgba(16,24,32,0.1);
+  border-top: 2.5px solid #D99A2B;           /* Amber top accent */
   border-radius: 0.4rem;
   background: #fff;
   overflow: hidden;
@@ -848,28 +905,45 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
 .nh-review-row:last-child { border-bottom: none; }
 .nh-review-key {
   flex-shrink: 0;
-  width: 5rem;
+  width: 5.5rem;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-brand);
+  color: #16836A;                             /* Signal Green keys */
   padding-top: 0.1rem;
 }
 .nh-review-val { font-size: 0.875rem; color: var(--color-ink); line-height: 1.4; }
 .nh-review-desc { color: rgba(16,24,32,0.7); font-size: 0.8125rem; }
-.nh-review-list { font-size: 0.875rem; color: var(--color-ink); line-height: 1.6; padding: 0; margin: 0; list-style: none; }
-.nh-review-list li::before { content: "·  "; color: var(--color-brand); font-weight: 700; }
-.nh-review-note { font-size: 0.75rem; color: rgba(16,24,32,0.45); line-height: 1.5; }
+.nh-review-list {
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.nh-review-list li { display: flex; align-items: baseline; gap: 0.35rem; }
+.nh-review-list li::before {
+  content: "·";
+  color: #D99A2B;                             /* Amber bullets */
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.nh-review-note {
+  font-size: 0.75rem;
+  color: rgba(16,24,32,0.45);
+  line-height: 1.5;
+}
 
-/* ── Footer controls ────────────────────────────────────────────────────── */
+/* ── Footer buttons ─────────────────────────────────────────────────────── */
 .nh-back-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: rgba(16,24,32,0.5);
+  color: rgba(16,24,32,0.45);
   background: none;
   border: none;
   cursor: pointer;
@@ -877,7 +951,7 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   transition: color 0.12s ease;
 }
 .nh-back-btn:hover { color: var(--color-ink); }
-.nh-back-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 2px; }
+.nh-back-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; border-radius: 2px; }
 
 .nh-restart-btn {
   font-size: 0.75rem;
@@ -888,23 +962,23 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   padding: 0;
   transition: color 0.12s ease;
 }
-.nh-restart-btn:hover { color: rgba(16,24,32,0.65); }
-.nh-restart-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 2px; }
+.nh-restart-btn:hover { color: rgba(16,24,32,0.6); }
+.nh-restart-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; border-radius: 2px; }
 
 .nh-link-btn {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-brand);
+  color: #16836A;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
   transition: color 0.12s ease;
 }
-.nh-link-btn:hover { color: var(--color-brand-dark); }
-.nh-link-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 2px; }
+.nh-link-btn:hover { color: #0D5C4A; }
+.nh-link-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; border-radius: 2px; }
 
-/* Primary advance */
+/* Primary advance button — Signal Green */
 .nh-primary-btn {
   width: 100%;
   display: flex;
@@ -913,7 +987,7 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   gap: 0.375rem;
   padding: 0.625rem 1rem;
   border-radius: 0.4rem;
-  background: var(--color-brand);
+  background: #16836A;
   color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -922,15 +996,15 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   transition: background 0.15s ease, transform 0.15s var(--ease-hj), box-shadow 0.15s var(--ease-hj);
 }
 .nh-primary-btn:hover {
-  background: var(--color-brand-dark);
+  background: #0D5C4A;
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(22,131,106,0.3);
 }
 .nh-primary-btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.06s; }
 .nh-primary-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
-.nh-primary-btn:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 2px; }
+.nh-primary-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
 
-/* WhatsApp send — orange, the decisive action colour */
+/* WhatsApp button — Sunset Orange, the decisive action colour */
 .nh-wa-btn {
   width: 100%;
   display: flex;
@@ -939,7 +1013,7 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   gap: 0.5rem;
   padding: 0.6875rem 1rem;
   border-radius: 0.4rem;
-  background: var(--color-orange);
+  background: #FF8C00;
   color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -947,8 +1021,13 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   border: none;
   transition: background 0.15s ease, transform 0.15s var(--ease-hj), box-shadow 0.15s var(--ease-hj);
 }
-.nh-wa-btn:hover { background: #e07d00; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,140,0,0.35); }
+.nh-wa-btn:hover {
+  background: #e07d00;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255,140,0,0.4);
+}
 .nh-wa-btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.06s; }
+/* Lime focus on the decisive action */
 .nh-wa-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
 
 /* Secondary WhatsApp text link */
@@ -968,15 +1047,18 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   text-decoration: none;
   transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
 }
-.nh-wa-secondary:hover { border-color: rgba(255,140,0,0.4); color: var(--color-orange); background: rgba(255,140,0,0.05); }
-.nh-wa-secondary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.nh-wa-secondary:hover {
+  border-color: rgba(255,140,0,0.4);
+  color: #FF8C00;
+  background: rgba(255,140,0,0.05);
+}
+.nh-wa-secondary:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
 
 /* ── Mobile ─────────────────────────────────────────────────────────────── */
 @media (max-width: 480px) {
   .nh-root { bottom: 0.875rem; right: 0.875rem; }
   .nh-panel { width: calc(100vw - 1.75rem); max-height: calc(100dvh - 6rem); }
 }
-/* Touch: suppress lift effects */
 @media (hover: none) {
   .nh-trigger:hover,
   .nh-primary-btn:hover,
