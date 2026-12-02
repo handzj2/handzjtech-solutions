@@ -134,23 +134,68 @@ export default function NeedHelpPanel({ onClose }: NeedHelpPanelProps) {
         {/* STEP 1: Category list */}
         {step === "categories" && (
           <ul className="nh-list" role="list">
-            {categories.map((cat, idx) => {
-              // Each icon square gets a distinct palette colour — deliberate assignment
+            {categories.map((cat) => {
+              // DNA colour assignments — icon square bg + icon stroke colour
               const iconStyles: Record<string, { bg: string; color: string }> = {
-                website:        { bg: "#101820", color: "#16836A" }, // Ink + Signal Green
-                software:       { bg: "#263238", color: "#D99A2B" }, // Graphite + Amber
-                automation:     { bg: "#0D5C4A", color: "#F7F5EF" }, // Deep Green + Ivory
-                integration:    { bg: "#101820", color: "#FF8C00" }, // Ink + Orange
-                process:        { bg: "#263238", color: "#16836A" }, // Graphite + Signal Green
+                website:          { bg: "#101820", color: "#16836A" }, // Ink + Signal Green
+                software:         { bg: "#263238", color: "#D99A2B" }, // Graphite + Amber
+                automation:       { bg: "#0D5C4A", color: "#F7F5EF" }, // Deep Green + Ivory
+                integration:      { bg: "#101820", color: "#FF8C00" }, // Ink + Orange
+                process:          { bg: "#263238", color: "#16836A" }, // Graphite + Signal Green
                 "something-else": { bg: "#D99A2B", color: "#101820" }, // Amber + Ink
               };
               const style = iconStyles[cat.id] ?? { bg: "#101820", color: "#16836A" };
+
+              // Branded icon paths from handzj-icons.svg — one per category
+              const iconPaths: Record<string, React.ReactNode> = {
+                website: ( // hj-build — building blocks
+                  <>
+                    <rect x="8" y="3" width="8" height="7" rx="1"/>
+                    <rect x="3" y="14" width="8" height="7" rx="1"/>
+                    <rect x="13" y="14" width="8" height="7" rx="1"/>
+                  </>
+                ),
+                software: ( // hj-power — lightning bolt
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+                ),
+                automation: ( // hj-growth — rising arrow
+                  <>
+                    <path d="M3 17l6-6 4 4 8-8"/>
+                    <path d="M15 7h6v6"/>
+                  </>
+                ),
+                integration: ( // hj-diagnostic — clipboard with pulse
+                  <>
+                    <rect x="5" y="4" width="14" height="17" rx="2"/>
+                    <rect x="9" y="2" width="6" height="4" rx="1"/>
+                    <path d="M8 14h2.5l1.5-3 2 6 1.5-3H16"/>
+                  </>
+                ),
+                process: ( // hj-resume — circular arrow with play
+                  <>
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                    <path d="M3 3v5h5"/>
+                    <path d="M10 8.5v7l5.5-3.5z"/>
+                  </>
+                ),
+                "something-else": ( // hj-help — life buoy
+                  <>
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M4.93 4.93l4.24 4.24"/>
+                    <path d="M14.83 9.17l4.24-4.24"/>
+                    <path d="M14.83 14.83l4.24 4.24"/>
+                    <path d="M9.17 14.83l-4.24 4.24"/>
+                  </>
+                ),
+              };
+
               return (
               <li key={cat.id}>
                 <button type="button" onClick={() => selectCategory(cat.id)} className="nh-cat-btn group">
                   <span className="nh-cat-icon" style={{ background: style.bg, color: style.color }} aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={cat.icon}/>
+                      {iconPaths[cat.id]}
                     </svg>
                   </span>
                   <span className="nh-cat-text">

@@ -130,9 +130,61 @@ export default function TabFX() {
     let mode: "teaser" | "away" | null = null;
 
     /* ------------------------------------------------------------------ */
-    /* Voice                                                                */
+    /* Icon paths — 14 branded icons, one per message                     */
+    /* Each icon is rendered at 20×20 in the top-left of the favicon,    */
+    /* the HJ mark occupies the full 64×64, icon overlays bottom-right.  */
     /* ------------------------------------------------------------------ */
-    const TAG = ["🏗 We Build Brands", "⚡ We Power Systems", "📈 We Drive Growth"];
+    type IconDef = { path: string; color: string };
+
+    // Icon paths extracted from handzj-icons.svg, scaled to fit a 20×20 box
+    // rendered at translate(40 40) in the 64×64 favicon grid
+    const ICONS: Record<string, IconDef> = {
+      // Tagline cycle — Signal Green
+      "build":      { color: "#16836A", path: `<g transform="translate(40 40) scale(1)" fill="none" stroke="#16836A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.7" y="1" width="6.6" height="5.8" rx="0.8"/><rect x="1" y="9.3" width="6.6" height="5.8" rx="0.8"/><rect x="8.4" y="9.3" width="6.6" height="5.8" rx="0.8"/></g>` },
+      "power":      { color: "#D99A2B", path: `<g transform="translate(40 40)" fill="none" stroke="#D99A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 0.5L2 7.5h4.5l-0.5 7 6-8H7.5z"/></g>` },
+      "growth":     { color: "#16836A", path: `<g transform="translate(40 40)" fill="none" stroke="#16836A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0.5 11.5l4-4 2.6 2.6 5.3-5.3"/><path d="M8.5 2.5h4v4"/></g>` },
+      // Away contextual — Amber
+      "waiting":    { color: "#D99A2B", path: `<g transform="translate(40 40)" fill="none" stroke="#D99A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5a7 7 0 0 1-9.9 6.2L0.5 15l0.8-3.9A7 7 0 1 1 13.5 7.5z"/><circle cx="4" cy="7.5" r="0.7" fill="#D99A2B" stroke="none"/><circle cx="7" cy="7.5" r="0.7" fill="#D99A2B" stroke="none"/><circle cx="10" cy="7.5" r="0.7" fill="#D99A2B" stroke="none"/></g>` },
+      "send":       { color: "#FF8C00", path: `<g transform="translate(40 40)" fill="none" stroke="#FF8C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 0.5L6.5 8.5"/><path d="M14.5 0.5l-5 13.5-2.5-5.5-5.5-2.5z"/></g>` },
+      "whatsapp":   { color: "#FF8C00", path: `<g transform="translate(40 40)" fill="none" stroke="#FF8C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5a7 7 0 0 1-9.9 6.2L0.5 15l0.8-3.9A7 7 0 1 1 13.5 7.5z"/><path d="M5 10a2.5 2.5 0 0 0 5 0" stroke-width="1.5"/></g>` },
+      "diagnostic": { color: "#16836A", path: `<g transform="translate(40 40)" fill="none" stroke="#16836A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2" width="11" height="13" rx="1.5"/><rect x="4.5" y="0.5" width="5" height="3" rx="0.8"/><path d="M3.5 9h2l1-2 1.5 4.5 1-2.5H11"/></g>` },
+      "resume":     { color: "#D99A2B", path: `<g transform="translate(40 40)" fill="none" stroke="#D99A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7.5a6.5 6.5 0 1 0 2-4.8L1 4.5"/><path d="M1 1v3.5h3.5"/><path d="M5 4.5v5.5l4.5-2.8z"/></g>` },
+      "products":   { color: "#D99A2B", path: `<g transform="translate(40 40)" fill="none" stroke="#D99A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 0.5L0.5 3.5v10.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V3.5L11 0.5z"/><path d="M0.5 3.5h13"/><path d="M10 6a3.5 3.5 0 0 1-7 0"/></g>` },
+      "talk":       { color: "#FF8C00", path: `<g transform="translate(40 40)" fill="none" stroke="#FF8C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5a7 7 0 0 1-9.9 6.2L0.5 15l0.8-3.9A7 7 0 1 1 13.5 7.5z"/><path d="M4 7.5h7"/><path d="M8.5 5l2.5 2.5-2.5 2.5"/></g>` },
+      // Welcome / help — Lime + Signal Green
+      "hello":      { color: "#BFFF00", path: `<g transform="translate(40 40)" fill="none" stroke="#BFFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5a7 7 0 0 1-9.9 6.2L0.5 15l0.8-3.9A7 7 0 1 1 13.5 7.5z"/><path d="M4.5 9a3.5 3.5 0 0 0 7 0"/><circle cx="5" cy="6" r="0.7" fill="#BFFF00" stroke="none"/><circle cx="9" cy="6" r="0.7" fill="#BFFF00" stroke="none"/></g>` },
+      "return":     { color: "#BFFF00", path: `<g transform="translate(40 40)" fill="none" stroke="#BFFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10L2 7l3.5-3.5"/><path d="M2 7h7.5a4 4 0 0 1 0 8H7"/></g>` },
+      "help":       { color: "#16836A", path: `<g transform="translate(40 40)" fill="none" stroke="#16836A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="6.5"/><circle cx="7" cy="7" r="2.5"/><path d="M2.4 2.4l2.9 2.9"/><path d="M8.7 5.3l2.9-2.9"/><path d="M8.7 8.7l2.9 2.9"/><path d="M5.3 8.7l-2.9 2.9"/></g>` },
+      "welcome":    { color: "#BFFF00", path: `<g transform="translate(40 40)" fill="none" stroke="#BFFF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0.5 7l6.5-5.8 6.5 5.8"/><path d="M2 6.5v7h10v-7"/><path d="M5.5 13.5v-4h3v4"/></g>` },
+    };
+
+    /* Favicon with icon badge — used during TEASER and AWAY sequences    */
+    function frameWithIcon(baseFrame: string, iconKey: string): string {
+      const icon = ICONS[iconKey];
+      if (!icon) return baseFrame;
+      // Insert the icon group before the closing </svg>
+      return baseFrame.replace(
+        "data:image/svg+xml,",
+        "data:image/svg+xml,"
+      ).replace(
+        encodeURIComponent("</svg>"),
+        encodeURIComponent(
+          // Semi-transparent dark circle behind the icon
+          `<circle cx="51" cy="51" r="11" fill="rgba(16,24,32,0.85)"/>` +
+          icon.path +
+          `</svg>`
+        )
+      );
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Voice — clean text, no emoji, consistent across all OS/browsers    */
+    /* ------------------------------------------------------------------ */
+    const TAG = [
+      "» We Build Brands",
+      "» We Power Systems",
+      "» We Drive Growth",
+    ];
 
     function enquiryWaiting(): boolean {
       try {
@@ -142,12 +194,12 @@ export default function TabFX() {
     }
 
     function pageMsgs(): string[] {
-      if (enquiryWaiting()) return ["📝 Your enquiry is waiting", "Finish on WhatsApp →"];
+      if (enquiryWaiting()) return ["· Enquiry waiting — HandzJ", "· Send on WhatsApp"];
       const p = location.pathname.toLowerCase();
-      if (p.includes("diagnostic")) return ["🧭 Your Kazi diagnostic", "Pick up where you stopped"];
-      if (p.includes("product"))    return ["🧾 Still looking at our products?", "Talk to HandzJ →"];
-      if (p.includes("contact"))    return ["👋 Say hello to HandzJ", "WhatsApp us →"];
-      return ["👋 Come back to HandzJ", "Still need help?"];
+      if (p.includes("diagnostic")) return ["· Kazi diagnostic", "· Pick up where you left"];
+      if (p.includes("product"))    return ["· Still browsing products?", "· Talk to HandzJ"];
+      if (p.includes("contact"))    return ["· Say hello to HandzJ", "· WhatsApp us"];
+      return ["· Come back to HandzJ", "· Still need help?"];
     }
 
     function titleFor(n: number): string {
@@ -163,9 +215,32 @@ export default function TabFX() {
     /* ------------------------------------------------------------------ */
     /* Engine                                                               */
     /* ------------------------------------------------------------------ */
+
+    // Map each message to its icon key — drives favicon badge during animation
+    const TITLE_ICON: Record<string, string> = {
+      "» We Build Brands":            "build",
+      "» We Power Systems":           "power",
+      "» We Drive Growth":            "growth",
+      "· Enquiry waiting — HandzJ":   "waiting",
+      "· Send on WhatsApp":           "send",
+      "· Kazi diagnostic":            "diagnostic",
+      "· Pick up where you left":     "resume",
+      "· Still browsing products?":   "products",
+      "· Talk to HandzJ":             "talk",
+      "· Say hello to HandzJ":        "hello",
+      "· WhatsApp us":                "whatsapp",
+      "· Come back to HandzJ":        "return",
+      "· Still need help?":           "help",
+      "· Welcome back — HandzJ":      "welcome",
+    };
+
     function tick() {
-      svgLink.href   = FR[s % STEPS];
-      document.title = titleFor(s);
+      const title = titleFor(s);
+      const baseFrame = FR[s % STEPS];
+      const iconKey = TITLE_ICON[title];
+      // During teaser/away, show the icon badge in the favicon
+      svgLink.href   = (mode && iconKey) ? frameWithIcon(baseFrame, iconKey) : baseFrame;
+      document.title = title;
       s++;
       if (mode === "teaser" && s >= STEPS) stop(true);
     }
@@ -201,8 +276,9 @@ export default function TabFX() {
     function welcome() {
       if (welcomeT) clearTimeout(welcomeT);
       suppressOtherIcons(svgLink);
-      svgLink.href   = BURST;
-      document.title = "👋 Welcome back";
+      // Welcome burst frame with the welcome home icon
+      svgLink.href   = frameWithIcon(BURST, "welcome");
+      document.title = "· Welcome back — HandzJ";
       welcomeT = setTimeout(() => {
         restoreOtherIcons();
         svgLink.href   = baseHref;
