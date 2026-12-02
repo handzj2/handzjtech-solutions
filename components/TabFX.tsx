@@ -5,50 +5,64 @@ import { useEffect } from "react";
 /**
  * HandzJ Tab Effects — v2
  *
- * Runs the brand-specific tab icon animation exactly once per page load.
- * The script is self-contained: guard var, reduced-motion check, and
- * sessionStorage cooldowns are all inside it.
- *
- * Three triggers:
- *   TEASER  — cursor exits via top edge (exit intent toward tab bar)
- *   AWAY    — visitor switches to another tab
- *   WELCOME — visitor returns
- *
- * No network calls. No tracking. Reads sessionStorage only for:
- *   hj.tabfx.teaser  — teaser play count this session
- *   hj.needhelp.v1   — whether a Need Help enquiry is in progress
+ * Animates the browser tab icon through the HJ build sequence.
+ * Takes full control of all favicon links during animation,
+ * restores them when done.
  */
 export default function TabFX() {
   useEffect(() => {
-    // Guard: only run once even in React Strict Mode double-invoke
-    if ((window as Window & { __hjTabFx?: boolean }).__hjTabFx) return;
-    (window as Window & { __hjTabFx?: boolean }).__hjTabFx = true;
+    const win = window as Window & { __hjTabFx?: boolean };
+    if (win.__hjTabFx) return;
+    win.__hjTabFx = true;
 
-    // Respect reduced motion
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Ensure an SVG favicon link exists — the script swaps its href
-    let link = document.querySelector(
-      'link[rel="icon"][type="image/svg+xml"]'
-    ) as HTMLLinkElement | null;
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "icon";
-      link.type = "image/svg+xml";
-      link.href = "/favicon.svg";
-      document.head.appendChild(link);
+    /* ------------------------------------------------------------------ */
+    /* Favicon control — take over ALL icon links                          */
+    /* ------------------------------------------------------------------ */
+
+    // Find or create the single SVG favicon link we'll animate
+    function getOrCreateSvgLink(): HTMLLinkElement {
+      // Remove all existing icon links — replace with our single animated one
+      // We'll restore them on stop()
+      let svgLink = document.querySelector(
+        'link[rel="icon"][type="image/svg+xml"]'
+      ) as HTMLLinkElement | null;
+      if (!svgLink) {
+        svgLink = document.createElement("link");
+        svgLink.rel = "icon";
+        svgLink.type = "image/svg+xml";
+        document.head.appendChild(svgLink);
+      }
+      return svgLink;
     }
 
-    const baseHref  = link.href;
+    function suppressOtherIcons(svgLink: HTMLLinkElement) {
+      // Temporarily disable all non-SVG icon links so only SVG shows
+      document
+        .querySelectorAll('link[rel="icon"]:not([type="image/svg+xml"]), link[rel="shortcut icon"]')
+        .forEach((el) => {
+          const link = el as HTMLLinkElement;
+          if (!link.dataset.hjSaved) {
+            link.dataset.hjSaved = link.rel;
+            link.rel = "icon-disabled-hj"; // non-standard rel — browser ignores it
+          }
+        });
+    }
+
+    function restoreOtherIcons() {
+      document.querySelectorAll('link[rel="icon-disabled-hj"]').forEach((el) => {
+        const link = el as HTMLLinkElement;
+        link.rel = link.dataset.hjSaved ?? "icon";
+        delete link.dataset.hjSaved;
+      });
+    }
+
+    const svgLink   = getOrCreateSvgLink();
+    const baseHref  = "/favicon.svg";
     const baseTitle = document.title;
 
-    const STEP_MS = 420;
-    const STEPS   = 12;
-    let timer: ReturnType<typeof setInterval>  | null = null;
-    let stopper: ReturnType<typeof setTimeout> | null = null;
-    let welcomeT: ReturnType<typeof setTimeout>| null = null;
-    let s    = 0;
-    let mode: "teaser" | "away" | null = null;
+    svgLink.href = baseHref;
 
     /* ------------------------------------------------------------------ */
     /* Frame generator                                                      */
@@ -89,26 +103,34 @@ export default function TabFX() {
       return "data:image/svg+xml," + encodeURIComponent(svg);
     }
 
-    // Pre-compute all 12 frames
     const FR = [
-      frame({ h: .25, bar: 0,  j: 0,   dot: 0        }),
-      frame({ h: .6,  bar: 0,  j: 0,   dot: 0        }),
-      frame({ h: 1,   bar: .5, j: 0,   dot: 0        }),
-      frame({ h: 1,   bar: 1,  j: 0,   dot: 0        }),
-      frame({ h: 1,   bar: 1,  j: .3,  dot: 0        }),
-      frame({ h: 1,   bar: 1,  j: .65, dot: 0        }),
-      frame({ h: 1,   bar: 1,  j: 1,   dot: 0        }),
-      frame({ h: 1,   bar: 1,  j: 1,   dot: .5       }),
+      frame({ h: .25, bar: 0,  j: 0,   dot: 0               }),
+      frame({ h: .6,  bar: 0,  j: 0,   dot: 0               }),
+      frame({ h: 1,   bar: .5, j: 0,   dot: 0               }),
+      frame({ h: 1,   bar: 1,  j: 0,   dot: 0               }),
+      frame({ h: 1,   bar: 1,  j: .3,  dot: 0               }),
+      frame({ h: 1,   bar: 1,  j: .65, dot: 0               }),
+      frame({ h: 1,   bar: 1,  j: 1,   dot: 0               }),
+      frame({ h: 1,   bar: 1,  j: 1,   dot: .5              }),
       frame({ h: 1,   bar: 1,  j: 1,   dot: 1.5,  ring: .2  }),
       frame({ h: 1,   bar: 1,  j: 1,   dot: 1,    ring: .55 }),
       frame({ h: 1,   bar: 1,  j: 1,   dot: 1.25, ring: .9  }),
-      frame({ h: 1,   bar: 1,  j: 1,   dot: 1        }),
+      frame({ h: 1,   bar: 1,  j: 1,   dot: 1               }),
     ];
 
     const BURST = frame({ h: 1, bar: 1, j: 1, dot: 1.6, ring: .35 });
 
+    const STEP_MS = 420;
+    const STEPS   = 12;
+
+    let timer:   ReturnType<typeof setInterval>  | null = null;
+    let stopper: ReturnType<typeof setTimeout>   | null = null;
+    let welcomeT: ReturnType<typeof setTimeout>  | null = null;
+    let s    = 0;
+    let mode: "teaser" | "away" | null = null;
+
     /* ------------------------------------------------------------------ */
-    /* HandzJ voice                                                         */
+    /* Voice                                                                */
     /* ------------------------------------------------------------------ */
     const TAG = ["🏗 We Build Brands", "⚡ We Power Systems", "📈 We Drive Growth"];
 
@@ -142,7 +164,7 @@ export default function TabFX() {
     /* Engine                                                               */
     /* ------------------------------------------------------------------ */
     function tick() {
-      link!.href = FR[s % STEPS];
+      svgLink.href   = FR[s % STEPS];
       document.title = titleFor(s);
       s++;
       if (mode === "teaser" && s >= STEPS) stop(true);
@@ -151,12 +173,11 @@ export default function TabFX() {
     function run(m: "teaser" | "away") {
       stop();
       mode = m;
-      s = 0;
+      s    = 0;
+      suppressOtherIcons(svgLink); // ensure only SVG link is active
       tick();
       timer = setInterval(tick, STEP_MS);
-      if (m === "away") {
-        stopper = setTimeout(() => stop(), 60_000);
-      }
+      if (m === "away") stopper = setTimeout(() => stop(), 60_000);
     }
 
     function stop(keepFinal = false) {
@@ -165,19 +186,28 @@ export default function TabFX() {
       timer = stopper = null;
       mode  = null;
       s     = 0;
+      restoreOtherIcons();
       if (keepFinal) {
-        setTimeout(() => { link!.href = baseHref; document.title = baseTitle; }, 900);
+        setTimeout(() => {
+          svgLink.href   = baseHref;
+          document.title = baseTitle;
+        }, 900);
       } else {
-        link!.href    = baseHref;
+        svgLink.href   = baseHref;
         document.title = baseTitle;
       }
     }
 
     function welcome() {
       if (welcomeT) clearTimeout(welcomeT);
-      link!.href    = BURST;
+      suppressOtherIcons(svgLink);
+      svgLink.href   = BURST;
       document.title = "👋 Welcome back";
-      welcomeT = setTimeout(() => { link!.href = baseHref; document.title = baseTitle; }, 2500);
+      welcomeT = setTimeout(() => {
+        restoreOtherIcons();
+        svgLink.href   = baseHref;
+        document.title = baseTitle;
+      }, 2500);
     }
 
     /* ------------------------------------------------------------------ */
@@ -187,14 +217,14 @@ export default function TabFX() {
     const TEASER_KEY = "hj.tabfx.teaser";
 
     function onMouseLeave(e: MouseEvent) {
-      if (e.clientY > 0 || document.hidden || mode) return;        // top edge only
-      if (!matchMedia("(hover:hover)").matches) return;             // desktop pointer only
+      if (e.clientY > 0 || document.hidden || mode) return;
+      if (!matchMedia("(hover:hover)").matches) return;
       const now = Date.now();
       let n = 0;
-      try { n = +(sessionStorage.getItem(TEASER_KEY) ?? "0") || 0; } catch { /* ignore */ }
-      if (now - last < 20_000 || n >= 3) return;                   // cooldown + max 3/session
+      try { n = +(sessionStorage.getItem(TEASER_KEY) ?? "0") || 0; } catch { /**/ }
+      if (now - last < 20_000 || n >= 3) return;
       last = now;
-      try { sessionStorage.setItem(TEASER_KEY, String(n + 1)); } catch { /* ignore */ }
+      try { sessionStorage.setItem(TEASER_KEY, String(n + 1)); } catch { /**/ }
       run("teaser");
     }
 
@@ -208,17 +238,15 @@ export default function TabFX() {
       }
     }
 
-    document.addEventListener("mouseleave",        onMouseLeave);
-    document.addEventListener("visibilitychange",  onVisibilityChange);
+    document.addEventListener("mouseleave",       onMouseLeave);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
-    // Cleanup on unmount (route change)
     return () => {
       stop();
       if (welcomeT) clearTimeout(welcomeT);
       document.removeEventListener("mouseleave",       onMouseLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      // Reset guard so it re-registers on next mount
-      delete (window as Window & { __hjTabFx?: boolean }).__hjTabFx;
+      delete win.__hjTabFx;
     };
   }, []);
 

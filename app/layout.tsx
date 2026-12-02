@@ -63,11 +63,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      // SVG favicon first — TabFX swaps this href for the animated sequence
+      // SVG favicon — primary, used by TabFX for the animated sequence
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      // PNG fallbacks for browsers that don't support SVG favicons
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
