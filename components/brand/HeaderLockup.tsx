@@ -78,9 +78,9 @@ export default function HeaderLockup({ href = "/", className = "" }: HeaderLocku
       <SignatureWordmark
         surface="dark"
         knockoutColor="#101820"
-        height={38}
+        height={36}
         animate={shouldAnimate}
-        className="hidden xs:block sm:block"
+        className="hidden sm:block"
       />
 
       {/* Phase 4 — TECH SOLUTIONS supporting line */}
