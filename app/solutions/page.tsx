@@ -34,46 +34,70 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <>
+      {/* Hero */}
       <section className="border-b border-mist bg-ivory">
         <Container className="py-16 sm:py-20">
-          <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true">
+          <div
+            className="system-line mb-6 max-w-[10rem] text-brand"
+            aria-hidden="true"
+            data-hj-reveal="fade"
+          >
             <span className="system-line-bar" />
           </div>
-          <SectionHeading
-            as="h1"
-            title="Solutions"
-            description={company.promise}
-            eyebrow="How we help"
-            strike="green"
-          />
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75">
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h1"
+              title="Solutions"
+              description={company.promise}
+              eyebrow="How we help"
+              strike="green"
+            />
+          </div>
+          <p
+            className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75"
+            data-hj-reveal
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             {company.positioning}
           </p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65">
+          <p
+            className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65"
+            data-hj-reveal
+            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
+          >
             We work with businesses that run on a mix of people, spreadsheets,
             WhatsApp, mobile money and software that may not talk to each other.
             Bring the operational problem — we help identify whether the next
             step is process change, configuration, integration, automation,
             software or a combination.
           </p>
-          <div className="mt-8">
+          <div
+            className="mt-8"
+            data-hj-reveal
+            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+          >
             <Button href="/diagnostic">{diagnosticConfig.displayName}</Button>
           </div>
         </Container>
       </section>
 
+      {/* Capability areas */}
       <section className="border-b border-mist bg-white py-16 sm:py-20">
         <Container>
-          <SectionHeading
-            as="h2"
-            title="Capability areas"
-            description="Organised by outcome. Existing products and automation categories sit underneath these capabilities."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              title="Capability areas"
+              description="Organised by outcome. Existing products and automation categories sit underneath these capabilities."
+            />
+          </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {capabilityAreas.map((area) => (
+            {capabilityAreas.map((area, i) => (
               <li
                 key={area.title}
-                className="rounded border border-mist bg-ivory p-5"
+                className="rounded border border-mist bg-ivory p-5 transition-colors duration-150 hover:border-brand/30 hover:bg-white"
+                data-hj-reveal
+                style={{ "--reveal-delay": `${i * 45}ms` } as React.CSSProperties}
               >
                 <p className="text-sm font-semibold text-ink">{area.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/65">
@@ -85,19 +109,24 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
+      {/* Engagement steps */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <SectionHeading
-            as="h2"
-            tone="dark"
-            title="How engagement works"
-            description="No invented prices. Scope and cost follow the actual requirements after we understand the problem."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              tone="dark"
+              title="How engagement works"
+              description="No invented prices. Scope and cost follow the actual requirements after we understand the problem."
+            />
+          </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {engagementSteps.map((s) => (
+            {engagementSteps.map((s, i) => (
               <li
                 key={s.step}
-                className="rounded border border-white/10 bg-ink-soft p-5"
+                className="hj-card-dark p-5"
+                data-hj-reveal
+                style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}
               >
                 <p className="text-xs font-semibold text-brand">Step {s.step}</p>
                 <p className="mt-2 text-sm font-semibold text-white">{s.title}</p>
@@ -113,21 +142,28 @@ export default function SolutionsPage() {
       {/* Software */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <div className="mb-3 flex items-center gap-3">
+          <div
+            className="mb-3 flex items-center gap-3"
+            data-hj-reveal="fade"
+          >
             <span className="h-px w-8 bg-brand" aria-hidden="true" />
             <p className="text-sm font-medium text-brand">Software</p>
           </div>
-          <SectionHeading
-            as="h2"
-            tone="dark"
-            title="Software solutions"
-            description="Lending, business-management, and digital receipts platforms. Full feature detail is published once verified from each product."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              tone="dark"
+              title="Software solutions"
+              description="Lending, business-management, and digital receipts platforms. Full feature detail is published once verified from each product."
+            />
+          </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((product) => (
+            {products.map((product, i) => (
               <div
                 key={product.slug}
-                className="flex flex-col rounded border border-white/10 bg-ink-soft p-6"
+                className="hj-card-dark flex flex-col p-6"
+                data-hj-reveal
+                style={{ "--reveal-delay": `${i * 55}ms` } as React.CSSProperties}
               >
                 <p className="text-xs font-medium text-brand">{product.category}</p>
                 <div className="mt-2">
@@ -149,17 +185,17 @@ export default function SolutionsPage() {
                     intent: "product",
                     productSlug: product.slug,
                   })}
-                  className="mt-4 text-sm font-medium text-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="mt-4 text-sm font-medium text-brand transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Discuss this product
                 </Link>
               </div>
             ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-8" data-hj-reveal>
             <Link
               href="/products"
-              className="text-sm font-medium text-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="text-sm font-medium text-brand transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               See all products →
             </Link>
@@ -167,23 +203,30 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
-      {/* Automation — problem → capability → conversation */}
+      {/* Automation */}
       <section className="border-t border-mist bg-ivory py-16 sm:py-20">
         <Container>
-          <div className="mb-3 flex items-center gap-3">
+          <div
+            className="mb-3 flex items-center gap-3"
+            data-hj-reveal="fade"
+          >
             <span className="h-px w-8 bg-brand" aria-hidden="true" />
             <p className="text-sm font-medium text-brand">Automation</p>
           </div>
-          <SectionHeading
-            as="h2"
-            title="Automation solutions"
-            description="We automate the manual, repetitive work behind day-to-day operations. Each engagement is scoped to the specific process — the categories below describe the kind of work, not a fixed package."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              title="Automation solutions"
+              description="We automate the manual, repetitive work behind day-to-day operations. Each engagement is scoped to the specific process — the categories below describe the kind of work, not a fixed package."
+            />
+          </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {automationCategories.map((category) => (
+            {automationCategories.map((category, i) => (
               <div
                 key={category.slug}
-                className="flex flex-col rounded border border-mist bg-white p-6"
+                className="hj-card flex flex-col p-6"
+                data-hj-reveal
+                style={{ "--reveal-delay": `${i * 50}ms` } as React.CSSProperties}
               >
                 <p className="text-xs font-medium text-brand">Capability</p>
                 <p className="mt-2 text-base font-semibold text-ink">{category.name}</p>
@@ -196,7 +239,7 @@ export default function SolutionsPage() {
                       intent: "automation",
                       capabilitySlug: category.slug,
                     })}
-                    className="text-sm font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     Automate this process
                   </Link>
@@ -205,7 +248,7 @@ export default function SolutionsPage() {
                       intent: "automation",
                       subjectLabel: category.name,
                     })}
-                    className="text-sm font-medium text-ink/70 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="text-sm font-medium text-ink/70 transition-colors duration-150 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -215,7 +258,10 @@ export default function SolutionsPage() {
               </div>
             ))}
           </div>
-          <div className="mt-12 flex flex-col items-start gap-4 rounded border border-mist bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            className="mt-12 flex flex-col items-start gap-4 rounded border border-mist bg-white p-6 sm:flex-row sm:items-center sm:justify-between"
+            data-hj-reveal
+          >
             <div>
               <p className="text-base font-semibold text-ink">
                 Not sure which process to start with?
@@ -231,9 +277,13 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
+      {/* CTA */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div
+            className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 shadow-hj-depth sm:flex-row sm:items-center sm:justify-between sm:p-10"
+            data-hj-reveal="scale"
+          >
             <SectionHeading
               as="h2"
               tone="dark"

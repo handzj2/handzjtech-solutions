@@ -25,64 +25,103 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      {/* Hero */}
       <section className="border-b border-mist bg-ivory">
         <Container className="py-16 sm:py-20">
-          <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true">
+          <div
+            className="system-line mb-6 max-w-[10rem] text-brand"
+            aria-hidden="true"
+            data-hj-reveal="fade"
+          >
             <span className="system-line-bar" />
           </div>
-          <div className="rounded-lg bg-ink p-6 sm:p-8 inline-block shadow-hj-depth">
+          <div
+            className="rounded-lg bg-ink p-6 sm:p-8 inline-block shadow-hj-depth"
+            data-hj-reveal
+          >
             <BrandMark variant="wordmark" href={null} />
           </div>
-          <div className="mt-6">
+          <div
+            className="mt-6"
+            data-hj-reveal="fade"
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             <HandzJStrike tone="green" angled className="w-14" />
           </div>
-          <SectionHeading
-            as="h1"
-            title="About the company"
-            description={company.promise}
-          />
-          <p className="mt-4 max-w-2xl text-base text-ink/80">{company.tagline}</p>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65">
+          <div
+            data-hj-reveal
+            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
+          >
+            <SectionHeading
+              as="h1"
+              title="About the company"
+              description={company.promise}
+            />
+          </div>
+          <p
+            className="mt-4 max-w-2xl text-base text-ink/80"
+            data-hj-reveal
+            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+          >
+            {company.tagline}
+          </p>
+          <p
+            className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65"
+            data-hj-reveal
+            style={{ "--reveal-delay": "200ms" } as React.CSSProperties}
+          >
             {company.positioning}
           </p>
         </Container>
       </section>
 
+      {/* Three facts */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
           <div className="grid gap-8 sm:grid-cols-3">
-            <div className="rounded border border-white/10 bg-ink-soft p-6">
-              <p className="text-sm font-semibold text-white">What we do</p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">
-                Help businesses solve operational problems with the right mix of
-                process improvement, software, integration and automation —
-                including lending and business-management systems where they fit.
-              </p>
-            </div>
-            <div className="rounded border border-white/10 bg-ink-soft p-6">
-              <p className="text-sm font-semibold text-white">Where we work</p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">
-                {company.market}
-              </p>
-            </div>
-            <div className="rounded border border-white/10 bg-ink-soft p-6">
-              <p className="text-sm font-semibold text-white">How we work</p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">
-                {company.serviceModel}
-              </p>
-            </div>
+            {[
+              {
+                title: "What we do",
+                body: "Help businesses solve operational problems with the right mix of process improvement, software, integration and automation — including lending and business-management systems where they fit.",
+              },
+              {
+                title: "Where we work",
+                body: company.market,
+              },
+              {
+                title: "How we work",
+                body: company.serviceModel,
+              },
+            ].map((item, i) => (
+              <div
+                key={item.title}
+                className="hj-card-dark p-6"
+                data-hj-reveal
+                style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
+              >
+                <p className="text-sm font-semibold text-white">{item.title}</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/65">{item.body}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
+      {/* Content note */}
       <section className="border-t border-mist bg-ivory py-16 sm:py-20">
         <Container>
-          <SectionHeading
-            as="h2"
-            title="A note on what's on this site"
-            description="We publish what we can verify, and mark the rest as pending rather than guess."
-          />
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink/70">
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              title="A note on what's on this site"
+              description="We publish what we can verify, and mark the rest as pending rather than guess."
+            />
+          </div>
+          <p
+            className="mt-6 max-w-2xl text-sm leading-relaxed text-ink/70"
+            data-hj-reveal
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             We don&apos;t yet publish a company history, team bios, an office
             address, or client statistics on this site — that content is
             pending and will be added once it&apos;s confirmed. If you&apos;d like to
@@ -92,9 +131,13 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      {/* CTA */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div
+            className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 shadow-hj-depth sm:flex-row sm:items-center sm:justify-between sm:p-10"
+            data-hj-reveal="scale"
+          >
             <SectionHeading
               as="h2"
               tone="dark"

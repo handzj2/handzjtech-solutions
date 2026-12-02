@@ -33,27 +33,37 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
+      {/* Hero */}
       <section className="border-b border-mist bg-ivory">
         <Container className="py-16 sm:py-20">
-          <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true">
+          <div
+            className="system-line mb-6 max-w-[10rem] text-brand"
+            aria-hidden="true"
+            data-hj-reveal="fade"
+          >
             <span className="system-line-bar" />
           </div>
-          <SectionHeading
-            as="h1"
-            title="Products"
-            description="Five systems, covering lending, loan management, point-of-sale/business management, and digital receipts. Detailed feature pages are published once each product's content is verified — for now, here's what each one is. Current inventory is not a permanent ceiling."
-            strike="green"
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h1"
+              title="Products"
+              description="Five systems, covering lending, loan management, point-of-sale/business management, and digital receipts. Detailed feature pages are published once each product's content is verified — for now, here's what each one is. Current inventory is not a permanent ceiling."
+              strike="green"
+            />
+          </div>
         </Container>
       </section>
 
+      {/* Product grid */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
           <div className="grid gap-5 sm:grid-cols-2">
-            {products.map((product) => (
+            {products.map((product, i) => (
               <div
                 key={product.slug}
-                className="flex flex-col justify-between rounded border border-white/10 bg-ink-soft p-6 shadow-hj-depth sm:p-8"
+                className="hj-card-dark flex flex-col justify-between p-6 sm:p-8"
+                data-hj-reveal
+                style={{ "--reveal-delay": `${i * 70}ms` } as React.CSSProperties}
               >
                 <div>
                   <p className="text-xs font-medium text-brand">{product.category}</p>
@@ -111,7 +121,7 @@ export default function ProductsPage() {
                         intent: "product",
                         subjectLabel: product.name,
                       })}
-                      className="inline-flex min-h-[44px] items-center text-sm font-medium text-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      className="inline-flex min-h-[44px] items-center text-sm font-medium text-brand transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                       Email about this product
                     </Link>
@@ -123,9 +133,13 @@ export default function ProductsPage() {
         </Container>
       </section>
 
+      {/* CTA */}
       <section className="border-t border-mist bg-ivory py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col items-start gap-8 rounded border border-mist bg-white p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div
+            className="flex flex-col items-start gap-8 rounded border border-mist bg-white p-8 shadow-hj-card sm:flex-row sm:items-center sm:justify-between sm:p-10"
+            data-hj-reveal="scale"
+          >
             <SectionHeading
               as="h2"
               title="Want a walkthrough?"

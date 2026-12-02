@@ -7,7 +7,10 @@ import { primaryNav, demoCta } from "@/lib/content";
 
 export default function Header() {
   return (
-    <header className="relative sticky top-0 z-50 border-b border-white/10 bg-ink text-white shadow-hj-depth">
+    <header
+      data-hj-header
+      className="relative sticky top-0 z-50 border-b border-white/10 bg-ink text-white shadow-hj-depth"
+    >
       <Container className="flex h-16 items-center justify-between gap-4 sm:h-[4.25rem]">
         {/* Approved logo lockup — official artwork */}
         <BrandMark variant="lockup" priority className="min-w-0 shrink" />

@@ -2,13 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================================
+   HandzJ Design DNA — Site-wide tokens, language and motion
+   Version: DNA Evolution
+   
+   Architecture:
+   1. CSS custom properties (design tokens)
+   2. Base / reset
+   3. Reduced-motion contract
+   4. Brand geometry (system-line, strike)
+   5. Surface treatments
+   6. Typography system
+   7. Navigation
+   8. Button interactions (D2/D3)
+   9. Card and panel interactions
+   10. Scroll reveal (D4) — JavaScript companion in HandzJMotion.tsx
+   11. Header scroll state
+   12. Progress indicator
+   13. Interactive list rows
+   14. Form fields
+   15. Focus ring
+   16. Utility classes
+   ========================================================================= */
+
 /* -------------------------------------------------------------------------
-   HandzJ Signature DNA — site-wide tokens & interface language
-   Official logo artwork remains in /public. Do not redraw it.
+   1. Design tokens
    ------------------------------------------------------------------------- */
 :root {
+  /* Core palette */
   --color-ink: #101820;
   --color-ink-soft: #263238;
+  --color-ink-deep: #0B0B0B;
   --color-ivory: #f7f5ef;
   --color-mist: #e5e8e6;
   --color-brand: #16836a;
@@ -17,36 +41,50 @@
   --color-silver: #c5ccd3;
   --color-silver-deep: #8a949e;
   --color-metal-highlight: #e8eef2;
+  /* Accent — controlled use only */
+  --color-orange: #ff8c00;
+  --color-lime: #bfff00;
 
+  /* Shadows */
   --shadow-depth-sm: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
     0 8px 24px rgba(16, 24, 32, 0.28);
   --shadow-depth-md: 0 1px 0 rgba(255, 255, 255, 0.08) inset,
     0 16px 40px rgba(16, 24, 32, 0.4);
-  --gradient-metal: linear-gradient(
-    145deg,
-    #e8eef2 0%,
-    #c5ccd3 35%,
-    #8a949e 70%,
-    #b8c0c8 100%
-  );
-  --gradient-surface-dark: linear-gradient(
-    165deg,
-    #263238 0%,
-    #101820 55%,
-    #0a1016 100%
-  );
-  --gradient-surface-green: linear-gradient(
-    165deg,
-    #1a9b7c 0%,
-    #16836a 40%,
-    #0d5c4a 100%
-  );
+  --shadow-lift:
+    0 2px 0 rgba(255, 255, 255, 0.05) inset,
+    0 8px 24px rgba(16, 24, 32, 0.22),
+    0 2px 8px rgba(16, 24, 32, 0.12);
+  --shadow-card: 0 1px 2px rgba(16, 24, 32, 0.06), 0 4px 16px rgba(16, 24, 32, 0.08);
+  --shadow-card-hover: 0 2px 4px rgba(16, 24, 32, 0.08), 0 8px 24px rgba(16, 24, 32, 0.14);
+
+  /* Surfaces */
+  --gradient-metal: linear-gradient(145deg, #e8eef2 0%, #c5ccd3 35%, #8a949e 70%, #b8c0c8 100%);
+  --gradient-surface-dark: linear-gradient(165deg, #263238 0%, #101820 55%, #0a1016 100%);
+  --gradient-surface-green: linear-gradient(165deg, #1a9b7c 0%, #16836a 40%, #0d5c4a 100%);
+  --gradient-surface-deep: linear-gradient(170deg, #0b0b0b 0%, #101820 60%, #0a1216 100%);
+
+  /* Timing */
+  --ease-hj: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* -------------------------------------------------------------------------
+   2. Base
+   ------------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  @apply bg-ivory text-ink;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+   3. Reduced-motion contract — must come before any animation/transition
+   ------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -59,13 +97,18 @@ html {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* Reveal elements become visible immediately */
+  [data-hj-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-body {
-  @apply bg-ivory text-ink antialiased;
-}
+/* -------------------------------------------------------------------------
+   4. Brand geometry
+   ------------------------------------------------------------------------- */
 
-/* --- System line (structural motif) --- */
+/* System line — structural motif (dots + horizontal rule) */
 .system-line {
   display: flex;
   align-items: center;
@@ -89,7 +132,7 @@ body {
   min-width: 1.5rem;
 }
 
-/* --- HandzJ Strike --- */
+/* HandzJ Strike — recurring art-directed line */
 .hj-strike {
   display: block;
   height: 2px;
@@ -110,10 +153,16 @@ body {
   transform: rotate(-8deg);
 }
 
-/* --- Surfaces --- */
+/* -------------------------------------------------------------------------
+   5. Surface treatments
+   ------------------------------------------------------------------------- */
 .hj-surface-dark {
   background: var(--gradient-surface-dark);
   box-shadow: var(--shadow-depth-sm);
+}
+.hj-surface-deep {
+  background: var(--gradient-surface-deep);
+  box-shadow: var(--shadow-depth-md);
 }
 .hj-surface-green {
   background: var(--gradient-surface-green);
@@ -125,10 +174,13 @@ body {
   box-shadow: var(--shadow-depth-sm);
 }
 
-/* --- Wordmark base --- */
+/* -------------------------------------------------------------------------
+   6. Typography system
+   ------------------------------------------------------------------------- */
+
+/* Wordmark base */
 .hj-wordmark {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -143,7 +195,7 @@ body {
   opacity: 0.75;
 }
 
-/* --- Heading language (family, not identical decoration) --- */
+/* Heading language */
 .hj-heading {
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -152,7 +204,10 @@ body {
 .hj-heading--display {
   font-weight: 650;
   letter-spacing: -0.03em;
+  line-height: 1.1;
 }
+
+/* Eyebrow — section label */
 .hj-eyebrow {
   font-size: 0.75rem;
   font-weight: 600;
@@ -161,18 +216,33 @@ body {
   color: var(--color-brand);
 }
 
-/* --- Nav links --- */
+/* Data / stat label — numeric emphasis */
+.hj-stat {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* -------------------------------------------------------------------------
+   7. Navigation
+   ------------------------------------------------------------------------- */
+
+/* Primary nav links */
 .hj-nav-link {
   position: relative;
   font-size: 0.875rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.78);
   transition: color 0.15s ease;
+  padding-bottom: 2px;
 }
 .hj-nav-link:hover,
 .hj-nav-link:focus-visible {
   color: #fff;
 }
+
+/* Underline draw — always present (draw on hover, retract on leave) */
 .hj-nav-link::after {
   content: "";
   position: absolute;
@@ -181,14 +251,229 @@ body {
   bottom: -4px;
   height: 2px;
   background: var(--color-brand);
-  transition: right 0.2s ease;
+  transition: right 0.22s var(--ease-hj);
+  border-radius: 1px;
 }
 .hj-nav-link:hover::after,
-.hj-nav-link:focus-visible::after {
+.hj-nav-link:focus-visible::after,
+.hj-nav-link.hj-nav-active::after {
   right: 0;
 }
 
-/* --- Form fields (diagnostic / future forms) --- */
+/* Active nav link (current page) */
+.hj-nav-link.hj-nav-active {
+  color: #fff;
+}
+
+/* -------------------------------------------------------------------------
+   8. Button interactions (D2 Hover / D3 Click)
+   ------------------------------------------------------------------------- */
+
+/*
+ * Applied via Tailwind utility classes in Button.tsx.
+ * These classes extend the base button with richer interaction.
+ */
+
+/* Primary button lift on hover */
+.hj-btn-primary {
+  position: relative;
+  transition: background-color 0.15s ease,
+              transform 0.18s var(--ease-hj),
+              box-shadow 0.18s var(--ease-hj);
+}
+.hj-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(22, 131, 106, 0.35);
+}
+.hj-btn-primary:active {
+  transform: translateY(0px) scale(0.985);
+  box-shadow: none;
+  transition-duration: 0.06s;
+}
+
+/* Secondary button */
+.hj-btn-secondary {
+  transition: border-color 0.15s ease,
+              color 0.15s ease,
+              background-color 0.15s ease,
+              transform 0.18s var(--ease-hj);
+}
+.hj-btn-secondary:hover {
+  transform: translateY(-1px);
+}
+.hj-btn-secondary:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.06s;
+}
+
+/* Arrow in button — directional movement hint */
+.hj-btn-arrow {
+  display: inline-block;
+  transition: transform 0.18s var(--ease-hj);
+}
+.hj-btn-primary:hover .hj-btn-arrow,
+.hj-btn-secondary:hover .hj-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* -------------------------------------------------------------------------
+   9. Card and panel interactions
+   ------------------------------------------------------------------------- */
+
+/* Light surface card */
+.hj-card {
+  border: 1px solid var(--color-mist);
+  background: #fff;
+  border-radius: 0.25rem;
+  transition: border-color 0.2s ease,
+              box-shadow 0.25s var(--ease-hj),
+              transform 0.25s var(--ease-hj);
+}
+.hj-card:hover {
+  border-color: rgba(22, 131, 106, 0.3);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Dark surface card */
+.hj-card-dark {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-ink-soft);
+  border-radius: 0.25rem;
+  transition: border-color 0.2s ease,
+              box-shadow 0.25s var(--ease-hj),
+              transform 0.25s var(--ease-hj);
+}
+.hj-card-dark:hover {
+  border-color: rgba(22, 131, 106, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Panel — no hover lift, used for static grouped content */
+.hj-panel {
+  border: 1px solid var(--color-mist);
+  background: #fff;
+  border-radius: 0.25rem;
+}
+.hj-panel--dark {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--color-ink-soft);
+  box-shadow: var(--shadow-depth-sm);
+}
+
+/* -------------------------------------------------------------------------
+   10. Scroll Reveal (D4) — JavaScript companion in HandzJMotion.tsx
+   
+   Elements with data-hj-reveal start hidden and are revealed by the
+   IntersectionObserver in HandzJMotion.tsx.
+   
+   Variants: data-hj-reveal="up" (default), "left", "fade"
+   Stagger:  data-hj-delay="100" (ms, applied as inline style in JSX)
+   ------------------------------------------------------------------------- */
+
+[data-hj-reveal] {
+  opacity: 0;
+  /* Default: reveal from below */
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-hj),
+              transform 0.55s var(--ease-hj);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-hj-reveal="left"] {
+  transform: translateX(-16px);
+}
+
+[data-hj-reveal="fade"] {
+  transform: none;
+  transition: opacity 0.45s ease;
+}
+
+[data-hj-reveal="scale"] {
+  transform: scale(0.97) translateY(8px);
+}
+
+[data-hj-reveal].hj-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* -------------------------------------------------------------------------
+   11. Header scroll state (D4)
+   
+   data-hj-header on <header> element.
+   .hj-header-scrolled added/removed by HandzJMotion.tsx.
+   ------------------------------------------------------------------------- */
+
+[data-hj-header] {
+  transition: background-color 0.3s var(--ease-hj),
+              box-shadow 0.3s var(--ease-hj),
+              border-color 0.3s var(--ease-hj);
+}
+
+[data-hj-header].hj-header-scrolled {
+  background-color: rgba(16, 24, 32, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+              0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* -------------------------------------------------------------------------
+   12. Scroll progress indicator (D4)
+   
+   data-hj-progress on a fixed/sticky element (thin bar).
+   Width driven by JavaScript via transform: scaleX().
+   ------------------------------------------------------------------------- */
+
+[data-hj-progress] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-brand) 0%, var(--color-amber) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 100;
+  /* No transition — driven directly by scroll position for precision */
+}
+
+/* -------------------------------------------------------------------------
+   13. Interactive list rows
+   
+   Used for the problem list on homepage and similar ordered content.
+   Accent line animates in on hover.
+   ------------------------------------------------------------------------- */
+
+.hj-list-row {
+  position: relative;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+/* Left accent line */
+.hj-list-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0%;
+  width: 2px;
+  background: var(--color-brand);
+  transform: translateY(-50%);
+  transition: height 0.25s var(--ease-hj);
+  border-radius: 1px;
+}
+
+.hj-list-row:hover::before {
+  height: 70%;
+}
+
+/* -------------------------------------------------------------------------
+   14. Form fields
+   ------------------------------------------------------------------------- */
+
 .hj-field {
   margin-top: 0.5rem;
   width: 100%;
@@ -212,19 +497,19 @@ body {
   box-shadow: 0 0 0 3px rgba(22, 131, 106, 0.2);
 }
 
-/* --- Content panels --- */
-.hj-panel {
-  border: 1px solid var(--color-mist);
-  background: #fff;
-  border-radius: 0.25rem;
-}
-.hj-panel--dark {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: var(--color-ink-soft);
-  box-shadow: var(--shadow-depth-sm);
+/* -------------------------------------------------------------------------
+   15. Focus ring — unified keyboard accessibility
+   ------------------------------------------------------------------------- */
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
 }
 
-/* --- Progress (diagnostic) --- */
+/* -------------------------------------------------------------------------
+   16. Utility classes
+   ------------------------------------------------------------------------- */
+
+/* Diagnostic progress bar */
 .hj-progress-track {
   height: 0.375rem;
   width: 100%;
@@ -239,6 +524,64 @@ body {
   transition: width 0.3s ease;
 }
 
-.focus-ring {
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+/* Amber accent dot — deliberate use as a visual anchor */
+.hj-accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  flex-shrink: 0;
+}
+
+/* Orange accent dot — decisive action moments */
+.hj-accent-dot--orange {
+  background: var(--color-orange);
+}
+
+/* Divider line with dot accent */
+.hj-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-brand);
+}
+.hj-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.2;
+}
+
+/* Layered depth element — controlled opposing movement */
+.hj-depth-layer {
+  transition: transform 0.4s var(--ease-hj);
+  will-change: transform;
+}
+.hj-depth-parent:hover .hj-depth-layer--near {
+  transform: translateY(-3px) translateX(1px);
+}
+.hj-depth-parent:hover .hj-depth-layer--far {
+  transform: translateY(2px) translateX(-1px);
+}
+
+/* Touch devices: suppress hover effects that depend on pointer */
+@media (hover: none) {
+  .hj-card:hover,
+  .hj-card-dark:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .hj-btn-primary:hover,
+  .hj-btn-secondary:hover {
+    transform: none;
+  }
+  .hj-list-row:hover::before {
+    height: 0;
+  }
+  .hj-depth-parent:hover .hj-depth-layer--near,
+  .hj-depth-parent:hover .hj-depth-layer--far {
+    transform: none;
+  }
 }

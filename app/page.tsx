@@ -43,57 +43,115 @@ export default function HomePage() {
 
   return (
     <>
-      {/* LIGHT hero — operations-first positioning */}
-      <section className="relative border-b border-mist bg-ivory">
-        <Container className="py-20 sm:py-28 lg:py-32">
+      {/* ------------------------------------------------------------------ */}
+      {/* HERO — Operations-first positioning                                  */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="relative border-b border-mist bg-ivory overflow-hidden">
+        {/* Structural background geometry — depth without decoration */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute right-0 top-0 h-[480px] w-[480px] translate-x-1/3 -translate-y-1/4 rounded-full bg-brand/[0.04]" />
+          <div className="absolute bottom-0 left-0 h-[320px] w-[320px] -translate-x-1/3 translate-y-1/4 rounded-full bg-brand-amber/[0.03]" />
+        </div>
+
+        <Container className="relative py-20 sm:py-28 lg:py-32">
           <div className="max-w-3xl">
-            <div className="system-line mb-6 max-w-[12rem] text-brand" aria-hidden="true">
+            {/* System line motif */}
+            <div
+              className="system-line mb-6 max-w-[12rem] text-brand"
+              aria-hidden="true"
+              data-hj-reveal="fade"
+            >
               <span className="system-line-bar" />
             </div>
-            <div className="inline-block rounded-md bg-ink px-3 py-2 shadow-hj-depth">
+
+            {/* Logo block */}
+            <div
+              className="inline-block rounded-md bg-ink px-3 py-2 shadow-hj-depth"
+              data-hj-reveal
+              style={{ "--reveal-delay": "50ms" } as React.CSSProperties}
+            >
               <BrandMark variant="lockup" href={null} priority />
             </div>
-            <h1 className="hj-heading hj-heading--display mt-6 text-3xl text-ink sm:text-4xl lg:text-5xl">
+
+            {/* Primary headline */}
+            <h1
+              className="hj-heading hj-heading--display mt-6 text-3xl text-ink sm:text-4xl lg:text-5xl"
+              data-hj-reveal
+              style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
+            >
               {company.promise}
             </h1>
-            <div className="mt-4">
+
+            {/* Strike accent */}
+            <div
+              className="mt-4"
+              data-hj-reveal="fade"
+              style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+            >
               <HandzJStrike tone="amber" angled className="w-16" />
             </div>
-            <p className="mt-4 text-base font-medium text-ink/80 sm:text-lg">
+
+            {/* Tagline */}
+            <p
+              className="mt-4 text-base font-medium text-ink/80 sm:text-lg"
+              data-hj-reveal
+              style={{ "--reveal-delay": "180ms" } as React.CSSProperties}
+            >
               {company.tagline}
             </p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
+
+            {/* Positioning copy */}
+            <p
+              className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70"
+              data-hj-reveal
+              style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
+            >
               {company.positioning} Approach us with a real business challenge —
               even when you are not sure which technology you need. We work with
               SMEs, retailers, financial services, agriculture and teams running
               on spreadsheets, WhatsApp and disconnected tools across Uganda and
               East Africa.
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+
+            {/* Primary CTAs */}
+            <div
+              className="mt-10 flex flex-wrap gap-4"
+              data-hj-reveal
+              style={{ "--reveal-delay": "280ms" } as React.CSSProperties}
+            >
               <Button href="/diagnostic">{diagnosticConfig.shortName}</Button>
               <Button href={demoWhatsApp} external variant="secondary">
                 Chat on WhatsApp
               </Button>
             </div>
-            <p className="mt-6 text-sm text-ink/55">
+
+            {/* Secondary nav hints */}
+            <p
+              className="mt-6 text-sm text-ink/55"
+              data-hj-reveal="fade"
+              style={{ "--reveal-delay": "340ms" } as React.CSSProperties}
+            >
               Or explore{" "}
               <Link
                 href="/solutions"
-                className="font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand underline-offset-2 hover:underline"
               >
                 how we help
               </Link>
               ,{" "}
               <Link
                 href="/products"
-                className="font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand underline-offset-2 hover:underline"
               >
                 products
               </Link>
               , and{" "}
               <Link
                 href="/projects"
-                className="font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand underline-offset-2 hover:underline"
               >
                 selected work
               </Link>
@@ -103,10 +161,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Brand splash — official HandzJ branding art */}
+      {/* ------------------------------------------------------------------ */}
+      {/* BRAND SPLASH — official HandzJ branding art                         */}
+      {/* ------------------------------------------------------------------ */}
       <section className="border-b border-mist bg-ink" aria-label="HandzJ Tech Solutions brand">
         <Container className="py-10 sm:py-12">
-          <div className="overflow-hidden rounded-lg border border-white/10 shadow-hj-depth">
+          <div
+            className="overflow-hidden rounded-lg border border-white/10 shadow-hj-depth"
+            data-hj-reveal="scale"
+          >
             <Image
               src="/brand/handzj-branding-splash-og.png"
               alt="HandzJ Tech Solutions — We Build Brands. We Power Systems. We Drive Growth. Software development, web solutions, automation, business solutions, and IT support."
@@ -120,29 +183,51 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* DARK — What problems we solve */}
+      {/* ------------------------------------------------------------------ */}
+      {/* PROBLEMS — What operational challenges we solve                      */}
+      {/* ------------------------------------------------------------------ */}
       <section className="bg-ink py-16 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+
+            {/* Intro column */}
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              <p className="hj-eyebrow" data-hj-reveal="fade">
                 Why businesses come
               </p>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2
+                className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+                data-hj-reveal
+                style={{ "--reveal-delay": "60ms" } as React.CSSProperties}
+              >
                 Operational problems — stated in plain language
               </h2>
-              <div className="mt-5">
+              <div
+                className="mt-5"
+                data-hj-reveal="fade"
+                style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
+              >
                 <HandzJStrike tone="amber" angled className="w-14" />
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-white/65">
+              <p
+                className="mt-6 text-sm leading-relaxed text-white/65"
+                data-hj-reveal
+                style={{ "--reveal-delay": "130ms" } as React.CSSProperties}
+              >
                 You do not need a technology brief to start. If the work is
                 slow, error-prone, or scattered across tools, that is enough
                 context for a useful conversation.
               </p>
-              <div className="mt-8">
+              <div
+                className="mt-8"
+                data-hj-reveal
+                style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+              >
                 <Button href="/diagnostic">Describe your situation</Button>
               </div>
             </div>
+
+            {/* Problem list */}
             <ol className="lg:col-span-7 space-y-0 divide-y divide-white/10 border-y border-white/10">
               {[
                 "Payments and collections that are hard to reconcile",
@@ -154,7 +239,11 @@ export default function HomePage() {
               ].map((item, i) => (
                 <li
                   key={item}
-                  className="flex gap-4 py-4 text-sm leading-relaxed text-white/80"
+                  className="hj-list-row group flex gap-4 py-4 pl-3 text-sm leading-relaxed text-white/80 transition-colors duration-150 hover:text-white"
+                  data-hj-reveal
+                  style={
+                    { "--reveal-delay": `${80 + i * 55}ms` } as React.CSSProperties
+                  }
                 >
                   <span className="w-7 shrink-0 font-semibold tabular-nums text-brand">
                     {String(i + 1).padStart(2, "0")}
@@ -167,19 +256,27 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* LIGHT — Capabilities */}
+      {/* ------------------------------------------------------------------ */}
+      {/* CAPABILITIES — How HandzJ can help                                  */}
+      {/* ------------------------------------------------------------------ */}
       <section className="border-t border-mist bg-ivory py-16 sm:py-20">
         <Container>
-          <SectionHeading
-            as="h2"
-            title="How HandzJ can help"
-            description="Services organised around outcomes. The right intervention follows the problem — not the other way around."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              title="How HandzJ can help"
+              description="Services organised around outcomes. The right intervention follows the problem — not the other way around."
+            />
+          </div>
           <ul className="mt-12 grid gap-px overflow-hidden rounded border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-4">
-            {capabilityAreas.map((area) => (
+            {capabilityAreas.map((area, i) => (
               <li
                 key={area.title}
-                className="flex flex-col bg-white p-5 sm:p-6"
+                className="flex flex-col bg-white p-5 sm:p-6 transition-colors duration-150 hover:bg-ivory"
+                data-hj-reveal
+                style={
+                  { "--reveal-delay": `${i * 50}ms` } as React.CSSProperties
+                }
               >
                 <p className="text-sm font-semibold tracking-tight text-ink">
                   {area.title}
@@ -190,7 +287,10 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div
+            className="mt-10 flex flex-wrap gap-4"
+            data-hj-reveal
+          >
             <Button href="/solutions">See solutions</Button>
             <Button href="/diagnostic" variant="secondary">
               {diagnosticConfig.shortName}
@@ -199,20 +299,29 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* DARK — Software we build */}
+      {/* ------------------------------------------------------------------ */}
+      {/* PRODUCTS — Software we build                                         */}
+      {/* Dark section with intentionally asymmetric grid for visual variety  */}
+      {/* ------------------------------------------------------------------ */}
       <section className="bg-ink py-20 sm:py-24">
         <Container>
-          <SectionHeading
-            as="h2"
-            tone="dark"
-            title="Operational software we build"
-            description="Lending, business-management, and digital receipts systems — used where software is the right intervention, named without unverified feature claims."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              tone="dark"
+              title="Operational software we build"
+              description="Lending, business-management, and digital receipts systems — used where software is the right intervention, named without unverified feature claims."
+            />
+          </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((product) => (
+            {products.map((product, i) => (
               <div
                 key={product.slug}
-                className="flex flex-col rounded border border-white/10 bg-ink-soft p-6 transition-colors hover:border-brand/40"
+                className="hj-card-dark flex flex-col p-6 transition-all duration-250"
+                data-hj-reveal
+                style={
+                  { "--reveal-delay": `${i * 60}ms` } as React.CSSProperties
+                }
               >
                 <p className="text-xs font-medium text-brand">{product.category}</p>
                 <div className="mt-2">
@@ -235,7 +344,7 @@ export default function HomePage() {
                       intent: "product",
                       productSlug: product.slug,
                     })}
-                    className="text-sm font-medium text-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="text-sm font-medium text-brand transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     Discuss this product
                   </Link>
@@ -246,19 +355,28 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* LIGHT — Automation */}
+      {/* ------------------------------------------------------------------ */}
+      {/* AUTOMATION — Categories we deliver                                   */}
+      {/* Light section — different grid composition from products             */}
+      {/* ------------------------------------------------------------------ */}
       <section className="border-t border-mist bg-ivory py-20 sm:py-24">
         <Container>
-          <SectionHeading
-            as="h2"
-            title="Automation we deliver"
-            description="High-level categories only; specifics are scoped per engagement. Current inventory — not a permanent ceiling."
-          />
+          <div data-hj-reveal>
+            <SectionHeading
+              as="h2"
+              title="Automation we deliver"
+              description="High-level categories only; specifics are scoped per engagement. Current inventory — not a permanent ceiling."
+            />
+          </div>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {automationCategories.map((category) => (
+            {automationCategories.map((category, i) => (
               <li
                 key={category.slug}
-                className="flex flex-col rounded border border-mist bg-white px-5 py-4"
+                className="hj-card flex flex-col px-5 py-4"
+                data-hj-reveal
+                style={
+                  { "--reveal-delay": `${i * 50}ms` } as React.CSSProperties
+                }
               >
                 <p className="text-sm font-medium text-ink">{category.name}</p>
                 <Link
@@ -266,14 +384,14 @@ export default function HomePage() {
                     intent: "automation",
                     capabilitySlug: category.slug,
                   })}
-                  className="mt-3 text-sm font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="mt-3 text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Automate this process
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-10">
+          <div className="mt-10" data-hj-reveal>
             <Button href="/diagnostic" variant="secondary">
               Start {diagnosticConfig.shortName}
             </Button>
@@ -281,10 +399,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* LIGHT — Selected work (image-led portfolio) */}
+      {/* ------------------------------------------------------------------ */}
+      {/* SELECTED WORK — Portfolio (image-led)                                */}
+      {/* ------------------------------------------------------------------ */}
       <section className="border-t border-mist bg-ivory py-20 sm:py-24">
         <Container>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div
+            className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+            data-hj-reveal
+          >
             <SectionHeading
               as="h2"
               title="Selected work"
@@ -293,7 +416,7 @@ export default function HomePage() {
             />
             <Link
               href="/projects"
-              className="shrink-0 text-sm font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="shrink-0 text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               View all projects
             </Link>
@@ -301,8 +424,11 @@ export default function HomePage() {
 
           {featuredProject ? (
             <>
-              {/* Featured — larger, editorial layout */}
-              <article className="mt-12 overflow-hidden rounded border border-mist bg-white">
+              {/* Featured — editorial layout */}
+              <article
+                className="mt-12 overflow-hidden rounded border border-mist bg-white shadow-hj-card transition-shadow duration-300 hover:shadow-hj-card-hover"
+                data-hj-reveal
+              >
                 <div className="grid lg:grid-cols-5">
                   <div className="p-3 sm:p-4 lg:col-span-3 lg:p-5">
                     <ProjectPreview
@@ -339,12 +465,16 @@ export default function HomePage() {
                 </div>
               </article>
 
-              {/* Supporting projects — image-led grid */}
+              {/* Supporting projects — image grid */}
               <ul className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {supportingProjects.map((project) => (
+                {supportingProjects.map((project, i) => (
                   <li
                     key={project.slug}
-                    className="flex flex-col overflow-hidden rounded border border-mist bg-white"
+                    className="flex flex-col overflow-hidden rounded border border-mist bg-white shadow-hj-card transition-shadow duration-300 hover:shadow-hj-card-hover"
+                    data-hj-reveal
+                    style={
+                      { "--reveal-delay": `${i * 60}ms` } as React.CSSProperties
+                    }
                   >
                     <div className="p-3 sm:p-4">
                       <ProjectPreview
@@ -372,7 +502,7 @@ export default function HomePage() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm font-medium text-brand hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            className="text-sm font-medium text-brand transition-colors duration-150 hover:text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                           >
                             Visit live site
                             <span className="sr-only">
@@ -387,7 +517,7 @@ export default function HomePage() {
                         )}
                         <Link
                           href="/projects"
-                          className="text-sm font-medium text-ink/60 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                          className="text-sm font-medium text-ink/60 transition-colors duration-150 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         >
                           Details
                         </Link>
@@ -401,10 +531,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* DARK CTA */}
+      {/* ------------------------------------------------------------------ */}
+      {/* CTA — Dark close                                                     */}
+      {/* ------------------------------------------------------------------ */}
       <section className="bg-ink py-20 sm:py-24">
         <Container>
-          <div className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div
+            className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 shadow-hj-depth sm:flex-row sm:items-center sm:justify-between sm:p-10"
+            data-hj-reveal="scale"
+          >
             <SectionHeading
               as="h2"
               tone="dark"

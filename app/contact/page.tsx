@@ -53,22 +53,39 @@ export default function ContactPage({ searchParams = {} }: ContactPageProps) {
 
   return (
     <>
+      {/* Hero */}
       <section className="border-b border-mist bg-ivory">
         <Container className="py-16 sm:py-20">
-          <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true">
+          <div
+            className="system-line mb-6 max-w-[10rem] text-brand"
+            aria-hidden="true"
+            data-hj-reveal="fade"
+          >
             <span className="system-line-bar" />
           </div>
-          <div className="mb-6 inline-block rounded-md bg-ink px-3 py-2">
+          <div
+            className="mb-6 inline-block rounded-md bg-ink px-3 py-2 shadow-hj-depth"
+            data-hj-reveal
+          >
             <BrandMark variant="lockup" href={null} />
           </div>
-          <SectionHeading
-            as="h1"
-            title="Contact"
-            description="Reach us by phone, WhatsApp, or email. A contact form will be added once a processor is confirmed. If you used the Operations Diagnostic, share that summary when you message us."
-            strike="green"
-          />
+          <div
+            data-hj-reveal
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
+            <SectionHeading
+              as="h1"
+              title="Contact"
+              description="Reach us by phone, WhatsApp, or email. A contact form will be added once a processor is confirmed. If you used the Operations Diagnostic, share that summary when you message us."
+              strike="green"
+            />
+          </div>
           {contextSummary ? (
-            <p className="mt-6 max-w-2xl rounded border border-mist bg-white px-4 py-3 text-sm text-ink">
+            <p
+              className="mt-6 max-w-2xl rounded border border-mist bg-white px-4 py-3 text-sm text-ink"
+              data-hj-reveal
+              style={{ "--reveal-delay": "140ms" } as React.CSSProperties}
+            >
               <span className="font-medium text-brand">You&apos;re asking about:</span>{" "}
               {contextSummary}
             </p>
@@ -76,9 +93,13 @@ export default function ContactPage({ searchParams = {} }: ContactPageProps) {
         </Container>
       </section>
 
+      {/* Contact methods */}
       <section className="bg-ink py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+          <div
+            className="flex flex-col gap-4 sm:flex-row sm:flex-wrap"
+            data-hj-reveal
+          >
             <Button href={contactLinks.phoneHref}>
               Call {contact.phone.display}
             </Button>
@@ -89,7 +110,11 @@ export default function ContactPage({ searchParams = {} }: ContactPageProps) {
               Email {contact.email}
             </Button>
           </div>
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-white/55">
+          <p
+            className="mt-10 max-w-2xl text-sm leading-relaxed text-white/55"
+            data-hj-reveal
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
             We currently work by phone, WhatsApp, email, remotely, or by arranged
             on-site visit. No physical office address is published at this time.
           </p>

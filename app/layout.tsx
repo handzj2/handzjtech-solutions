@@ -3,6 +3,7 @@ import "./globals.css";
 import SkipLink from "@/components/SkipLink";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HandzJMotion from "@/components/HandzJMotion";
 import { company, contact } from "@/lib/content";
 import { siteOrigin, googleSiteVerification } from "@/lib/site";
 
@@ -153,9 +154,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col">
+        {/* Scroll progress bar — driven by HandzJMotion */}
+        <div data-hj-progress aria-hidden="true" />
         <StructuredData />
         <SkipLink />
         <Header />
+        <HandzJMotion />
         <main id="main-content" className="flex-1">
           {children}
         </main>
