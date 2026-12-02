@@ -37,46 +37,20 @@ export default function SolutionsPage() {
       {/* Hero */}
       <section className="border-b border-mist bg-ivory">
         <Container className="py-16 sm:py-20">
-          <div
-            className="system-line mb-6 max-w-[10rem] text-brand"
-            aria-hidden="true"
-            data-hj-reveal="fade"
-          >
+          <div className="system-line mb-6 max-w-[10rem] text-brand" aria-hidden="true" data-hj-reveal="fade">
             <span className="system-line-bar" />
           </div>
           <div data-hj-reveal>
-            <SectionHeading
-              as="h1"
-              title="Solutions"
-              description={company.promise}
-              eyebrow="How we help"
-              strike="green"
-            />
+            <SectionHeading as="h1" title="Solutions" description={company.promise} eyebrow="How we help" strike="green" />
           </div>
-          <p
-            className="mt-4 max-w-2xl text-base leading-relaxed text-ink/75"
-            data-hj-reveal
-            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
-          >
+          <p className="mt-4 max-w-2xl text-base font-medium text-brand-amber" data-hj-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
+            {company.tagline}
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/65" data-hj-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             {company.positioning}
           </p>
-          <p
-            className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/65"
-            data-hj-reveal
-            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
-          >
-            We work with businesses that run on a mix of people, spreadsheets,
-            WhatsApp, mobile money and software that may not talk to each other.
-            Bring the operational problem — we help identify whether the next
-            step is process change, configuration, integration, automation,
-            software or a combination.
-          </p>
-          <div
-            className="mt-8"
-            data-hj-reveal
-            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
-          >
-            <Button href="/diagnostic">{diagnosticConfig.displayName}</Button>
+          <div className="mt-8" data-hj-reveal style={{ "--reveal-delay": "160ms" } as React.CSSProperties}>
+            <Button href="/diagnostic" variant="cta">{diagnosticConfig.displayName}</Button>
           </div>
         </Container>
       </section>
@@ -109,46 +83,34 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
-      {/* Engagement steps */}
-      <section className="bg-ink py-16 sm:py-20">
+      {/* Engagement steps — green surface, full brand colour */}
+      <section className="bg-hj-green py-16 sm:py-20">
         <Container>
           <div data-hj-reveal>
-            <SectionHeading
-              as="h2"
-              tone="dark"
-              title="How engagement works"
-              description="No invented prices. Scope and cost follow the actual requirements after we understand the problem."
-            />
+            <SectionHeading as="h2" tone="dark" title="How engagement works"
+              description="No invented prices. Scope and cost follow the actual requirements after we understand the problem." />
           </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {engagementSteps.map((s, i) => (
-              <li
-                key={s.step}
-                className="hj-card-dark p-5"
-                data-hj-reveal
-                style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}
-              >
-                {/* Amber step number — refined emphasis */}
-                <p className="text-xs font-semibold text-brand-amber">Step {s.step}</p>
+              <li key={s.step}
+                className="rounded border border-white/20 bg-white/10 p-5 backdrop-blur-sm"
+                data-hj-reveal style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}>
+                {/* Amber step number on green — high contrast accent */}
+                <p className="text-xs font-bold text-brand-amber">Step {s.step}</p>
                 <p className="mt-2 text-sm font-semibold text-white">{s.title}</p>
-                <p className="mt-2 text-xs leading-relaxed text-white/60">
-                  {s.description}
-                </p>
+                <p className="mt-2 text-xs leading-relaxed text-white/70">{s.description}</p>
               </li>
             ))}
           </ol>
         </Container>
       </section>
 
-      {/* Software */}
-      <section className="bg-ink py-16 sm:py-20">
+      {/* Software — deep ink, orange accent */}
+      <section className="bg-ink-deep py-16 sm:py-20">
         <Container>
-          <div
-            className="mb-3 flex items-center gap-3"
-            data-hj-reveal="fade"
-          >
-            <span className="h-px w-8 bg-brand" aria-hidden="true" />
-            <p className="text-sm font-medium text-brand">Software</p>
+          <div className="mb-3 flex items-center gap-3" data-hj-reveal="fade">
+            <div className="h-6 w-1 rounded-full bg-brand-orange" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-orange">Software</p>
           </div>
           <div data-hj-reveal>
             <SectionHeading
@@ -278,22 +240,13 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="bg-ink py-16 sm:py-20">
+      {/* CTA — green surface */}
+      <section className="bg-hj-green py-16 sm:py-20">
         <Container>
-          <div
-            className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 shadow-hj-depth sm:flex-row sm:items-center sm:justify-between sm:p-10"
-            data-hj-reveal="scale"
-          >
-            <SectionHeading
-              as="h2"
-              tone="dark"
-              title="Not sure which fits?"
-              description="Tell us what you're trying to solve and we'll point you to the right product or automation approach."
-            />
-            <Button href={buildContactPageHref({ intent: "general" })}>
-              Contact us
-            </Button>
+          <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between" data-hj-reveal="scale">
+            <SectionHeading as="h2" tone="dark" title="Not sure which fits?"
+              description="Tell us what you're trying to solve and we'll point you to the right product or automation approach." />
+            <Button href={buildContactPageHref({ intent: "general" })} variant="cta">Contact us</Button>
           </div>
         </Container>
       </section>

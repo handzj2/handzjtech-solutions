@@ -8,89 +8,77 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-ink text-white">
+    <footer className="bg-ink-deep text-white">
+      {/* Green top accent bar */}
+      <div className="h-1 w-full bg-hj-green" aria-hidden="true" />
+
       <Container className="py-14">
         <div className="grid gap-10 sm:grid-cols-3">
+          {/* Brand column */}
           <div>
             <BrandMark variant="lockup" href="/" className="mb-1" />
-            <p className="mt-4 text-sm leading-relaxed text-white/65">
-              {company.promise}
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-white/45">
-              {company.tagline}
-            </p>
+            <p className="mt-4 text-sm leading-relaxed text-white/65">{company.promise}</p>
+            {/* Tagline in amber — warmth against deep black */}
+            <p className="mt-2 text-xs font-medium text-brand-amber">{company.tagline}</p>
             <div className="mt-4 flex items-center gap-3">
-              {/* Amber strike — standard brand motif */}
               <HandzJStrike tone="amber" className="w-10" />
-              {/* Lime dot — single deliberate accent in the footer */}
-              <span
-                className="inline-block h-1.5 w-1.5 rounded-full bg-brand-lime opacity-70"
-                aria-hidden="true"
-              />
+              {/* Lime dot — single deliberate accent */}
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand-lime opacity-75" aria-hidden="true" />
             </div>
           </div>
 
+          {/* Contact column */}
           <div>
             <p className="text-sm font-semibold tracking-tight text-white">Contact</p>
-            <ul className="mt-3 space-y-2 text-sm text-white/65">
+            {/* Green underline on heading */}
+            <div className="mt-1 h-px w-6 bg-brand" aria-hidden="true" />
+            <ul className="mt-4 space-y-2 text-sm text-white/65">
               <li>
-                <a
-                  className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  href={contactLinks.phoneHref}
-                >
+                <a className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href={contactLinks.phoneHref}>
                   {contact.phone.display}
                 </a>
               </li>
               <li>
-                <a
-                  className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  href={contactLinks.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href={contactLinks.whatsappHref} target="_blank" rel="noopener noreferrer">
                   WhatsApp: {contact.whatsapp.display}
                 </a>
               </li>
               <li>
-                <a
-                  className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  href={contactLinks.emailHref}
-                >
+                <a className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href={contactLinks.emailHref}>
                   {contact.email}
                 </a>
               </li>
             </ul>
           </div>
 
+          {/* Legal column */}
           <div>
             <p className="text-sm font-semibold tracking-tight text-white">Legal</p>
-            <ul className="mt-3 space-y-2 text-sm text-white/65">
+            <div className="mt-1 h-px w-6 bg-brand" aria-hidden="true" />
+            <ul className="mt-4 space-y-2 text-sm text-white/65">
               {legalNav.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                    href={item.href}
-                  >
+                  <Link className="transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href={item.href}>
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
             <p className="mt-6">
-              <Link
-                href="/diagnostic"
-                className="text-sm font-medium text-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
+              <Link href="/diagnostic" className="text-sm font-medium text-brand-orange transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
                 Operations Diagnostic →
               </Link>
             </p>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6">
-          <p className="text-xs text-white/45">
-            © {year} {company.name}. All rights reserved.
-          </p>
+        <div className="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
+          <p className="text-xs text-white/40">© {year} {company.name}. All rights reserved.</p>
+          <div className="flex items-center gap-2" aria-hidden="true">
+            <span className="h-1 w-1 rounded-full bg-brand opacity-60" />
+            <span className="h-1 w-1 rounded-full bg-brand-amber opacity-60" />
+            <span className="h-1 w-1 rounded-full bg-brand-orange opacity-60" />
+          </div>
         </div>
       </Container>
     </footer>
