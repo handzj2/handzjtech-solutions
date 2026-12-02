@@ -510,14 +510,18 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
 }
 
+
 /* =========================================================================
    Need Help — Interactive CTA Panel
-   Floating bottom-right, closed by default.
-   All sizes, colours and interactions defined here as CSS rules
-   so nothing depends on Tailwind JIT scanning component strings.
+   Matches the approved prototype design exactly:
+   - Light (ivory) panel background
+   - Step progress bar
+   - Dark icon squares
+   - Chevron category rows
+   - Fixed bottom-right trigger + panel anchored above it
    ========================================================================= */
 
-/* Root container — fixed position, bottom-right */
+/* Root — fixed bottom-right stack */
 .nh-root {
   position: fixed;
   bottom: 1.5rem;
@@ -526,274 +530,267 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
-/* -------------------------------------------------------------------------
-   Trigger button
-   ------------------------------------------------------------------------- */
+/* ── Trigger button ─────────────────────────────────────────────────────── */
 .nh-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
+  gap: 0.4rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 999px;
   background: var(--color-ink);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: #fff;
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.9);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.06) inset;
-  transition:
-    background-color 0.15s ease,
-    border-color     0.15s ease,
-    transform        0.18s var(--ease-hj),
-    box-shadow       0.18s var(--ease-hj);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05) inset;
+  transition: background 0.15s ease, border-color 0.15s ease,
+              transform 0.18s var(--ease-hj), box-shadow 0.18s var(--ease-hj);
+  white-space: nowrap;
 }
-
 .nh-trigger:hover {
   background: var(--color-ink-soft);
   border-color: rgba(191,255,0,0.4);
   transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.06) inset;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05) inset;
 }
-.nh-trigger:active {
-  transform: translateY(0) scale(0.97);
-  transition-duration: 0.06s;
-}
-.nh-trigger:focus-visible {
-  outline: 2px solid #BFFF00;
-  outline-offset: 3px;
-}
-
-/* Lime left-border accent when active */
-.nh-trigger--active {
-  border-color: rgba(191,255,0,0.5);
+.nh-trigger:active { transform: translateY(0) scale(0.97); transition-duration: 0.06s; }
+.nh-trigger:focus-visible { outline: 2px solid #BFFF00; outline-offset: 3px; }
+.nh-trigger--open {
   background: var(--color-ink-soft);
+  border-color: rgba(191,255,0,0.4);
 }
 
-.nh-trigger-label {
-  font-size: 0.8125rem;
-  line-height: 1;
-}
-
-/* Pulse ring on the trigger to draw subtle attention — plays once on first visit */
+/* One-time gentle pulse to draw attention */
 @keyframes nh-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(22,131,106,0.5); }
-  70%  { box-shadow: 0 0 0 8px rgba(22,131,106,0); }
-  100% { box-shadow: 0 0 0 0 rgba(22,131,106,0); }
+  0%   { box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 0 0 0 rgba(22,131,106,0.5); }
+  60%  { box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 0 0 7px rgba(22,131,106,0); }
+  100% { box-shadow: 0 4px 20px rgba(0,0,0,0.45), 0 0 0 0 rgba(22,131,106,0); }
 }
-.nh-trigger:not(.nh-trigger--active) {
-  animation: nh-pulse 2.5s ease 3s 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nh-trigger { animation: none !important; }
-}
+.nh-trigger:not(.nh-trigger--open) { animation: nh-pulse 2.4s ease 2.5s 1; }
+@media (prefers-reduced-motion: reduce) { .nh-trigger { animation: none !important; } }
 
-/* -------------------------------------------------------------------------
-   Panel
-   ------------------------------------------------------------------------- */
+/* ── Panel ──────────────────────────────────────────────────────────────── */
+/* Light ivory surface matching the prototype */
 .nh-panel {
-  width: min(360px, calc(100vw - 2rem));
-  max-height: min(540px, calc(100vh - 8rem));
+  width: min(340px, calc(100vw - 2rem));
+  max-height: min(560px, calc(100dvh - 7rem));
   display: flex;
   flex-direction: column;
-  border-radius: 0.5rem;
-  background: var(--color-ink-soft);
-  border: 1px solid rgba(255,255,255,0.1);
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,0.04),
-    0 24px 60px rgba(0,0,0,0.6),
-    0 8px 24px rgba(0,0,0,0.3);
+  border-radius: 0.625rem;
+  background: var(--color-ivory);
+  border: 1px solid rgba(16,24,32,0.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 6px 20px rgba(0,0,0,0.15);
   overflow: hidden;
-
-  /* Slide + fade in from below */
-  animation: nh-panel-in 0.22s var(--ease-hj) both;
+  animation: nh-in 0.2s var(--ease-hj) both;
 }
-
-@keyframes nh-panel-in {
-  0%   { opacity: 0; transform: translateY(10px) scale(0.98); }
+@keyframes nh-in {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.98); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nh-panel { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .nh-panel { animation: none; } }
 
 /* Panel sections */
 .nh-panel-header {
   padding: 1rem 1rem 0.75rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(16,24,32,0.08);
   flex-shrink: 0;
+  background: var(--color-ivory);
 }
-
 .nh-panel-body {
   flex: 1;
   overflow-y: auto;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 0.75rem;
   overscroll-behavior: contain;
-  /* Custom scrollbar */
+  background: var(--color-ivory);
   scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.12) transparent;
+  scrollbar-color: rgba(16,24,32,0.12) transparent;
 }
-.nh-panel-body::-webkit-scrollbar { width: 4px; }
-.nh-panel-body::-webkit-scrollbar-track { background: transparent; }
-.nh-panel-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
-
+.nh-panel-body::-webkit-scrollbar { width: 3px; }
+.nh-panel-body::-webkit-scrollbar-thumb { background: rgba(16,24,32,0.14); border-radius: 2px; }
 .nh-panel-footer {
-  padding: 0.75rem 1rem 1rem;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 0.75rem 1rem 0.875rem;
+  border-top: 1px solid rgba(16,24,32,0.08);
   flex-shrink: 0;
-  background: rgba(0,0,0,0.15);
+  background: #fff;
 }
 
-/* -------------------------------------------------------------------------
-   Close button
-   ------------------------------------------------------------------------- */
+/* ── Header typography ──────────────────────────────────────────────────── */
+.nh-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+.nh-eyebrow-sep { color: rgba(16,24,32,0.3); font-weight: 400; }
+
+/* Three-segment progress bar */
+.nh-progress-bar {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 0.625rem;
+}
+.nh-progress-seg {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(16,24,32,0.1);
+  transition: background-color 0.25s ease;
+}
+.nh-progress-seg--on { background: var(--color-brand); }
+
+.nh-panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.nh-panel-intro {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(16,24,32,0.6);
+}
+
+/* ── Close button ───────────────────────────────────────────────────────── */
 .nh-close-btn {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.25rem;
-  color: rgba(255,255,255,0.5);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-.nh-close-btn:hover {
-  color: #fff;
-  background: rgba(255,255,255,0.08);
-}
-.nh-close-btn:focus-visible {
-  outline: 2px solid #BFFF00;
-  outline-offset: 2px;
-}
-
-/* -------------------------------------------------------------------------
-   Breadcrumb
-   ------------------------------------------------------------------------- */
-.nh-breadcrumb-btn {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  color: var(--color-brand);
-  background: rgba(22,131,106,0.1);
-  border: 1px solid rgba(22,131,106,0.2);
-  border-radius: 999px;
-  padding: 0.125rem 0.5rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-  white-space: nowrap;
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.nh-breadcrumb-btn:hover {
-  background: rgba(22,131,106,0.2);
-  border-color: rgba(22,131,106,0.4);
-}
-.nh-breadcrumb-btn:focus-visible {
-  outline: 2px solid #BFFF00;
-  outline-offset: 2px;
-}
-
-/* -------------------------------------------------------------------------
-   Category buttons
-   ------------------------------------------------------------------------- */
-.nh-category-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.375rem;
-  border: 1px solid rgba(255,255,255,0.07);
-  background: rgba(255,255,255,0.03);
-  cursor: pointer;
-  text-align: left;
-  transition:
-    background-color 0.15s ease,
-    border-color     0.15s ease,
-    transform        0.15s var(--ease-hj);
-}
-.nh-category-btn:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(191,255,0,0.2);
-  transform: translateX(2px);
-}
-.nh-category-btn:active {
-  transform: translateX(1px) scale(0.99);
-  transition-duration: 0.06s;
-}
-.nh-category-btn:focus-visible {
-  outline: 2px solid #BFFF00;
-  outline-offset: 2px;
-}
-
-.nh-category-icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 0.25rem;
-  background: rgba(22,131,106,0.15);
-  color: var(--color-brand);
+  border-radius: 0.3rem;
+  border: 1px solid rgba(16,24,32,0.12);
+  background: #fff;
+  color: rgba(16,24,32,0.5);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
+.nh-close-btn:hover { color: var(--color-ink); background: var(--color-mist); }
+.nh-close-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
-.nh-arrow {
-  flex-shrink: 0;
-  color: rgba(255,255,255,0.2);
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-.nh-category-btn:hover .nh-arrow {
-  color: rgba(191,255,0,0.6);
-  transform: translateX(2px);
-}
+/* ── List and rows ──────────────────────────────────────────────────────── */
+.nh-list { display: flex; flex-direction: column; gap: 0.25rem; }
 
-/* -------------------------------------------------------------------------
-   Follow-up option buttons (multi-select)
-   ------------------------------------------------------------------------- */
-.nh-option-btn {
+/* Category button — matches prototype: dark icon square, label+desc, chevron */
+.nh-cat-btn {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.4rem;
+  border: 1px solid transparent;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, border-color 0.12s ease,
+              transform 0.15s var(--ease-hj);
+}
+.nh-cat-btn:hover {
+  background: var(--color-mist);
+  border-color: rgba(16,24,32,0.08);
+  transform: translateX(2px);
+}
+.nh-cat-btn:active { transform: translateX(1px); transition-duration: 0.06s; }
+.nh-cat-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* Dark icon square — matches prototype */
+.nh-cat-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.4rem;
+  background: var(--color-ink);
+  color: var(--color-brand);
+}
+
+.nh-cat-text { flex: 1; min-width: 0; }
+.nh-cat-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+.nh-cat-desc {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(16,24,32,0.5);
+  margin-top: 0.1rem;
+  line-height: 1.3;
+}
+
+.nh-chevron {
+  flex-shrink: 0;
+  color: rgba(16,24,32,0.3);
+  transition: color 0.12s ease, transform 0.12s ease;
+}
+.nh-cat-btn:hover .nh-chevron {
+  color: var(--color-brand);
+  transform: translateX(2px);
+}
+
+/* ── "Not sure" section ─────────────────────────────────────────────────── */
+.nh-notsure {
+  margin-top: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px dashed rgba(16,24,32,0.15);
+  background: rgba(16,24,32,0.03);
+}
+.nh-notsure-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 0.2rem;
+}
+.nh-notsure-body {
+  font-size: 0.75rem;
+  color: rgba(16,24,32,0.55);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Follow-up option buttons ───────────────────────────────────────────── */
+.nh-opt-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 0.625rem;
   border-radius: 0.375rem;
-  border: 1px solid rgba(255,255,255,0.07);
-  background: rgba(255,255,255,0.03);
-  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(16,24,32,0.1);
+  background: #fff;
+  color: rgba(16,24,32,0.75);
   font-size: 0.875rem;
   cursor: pointer;
   text-align: left;
-  transition:
-    background-color 0.12s ease,
-    border-color     0.12s ease,
-    color            0.12s ease;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
 }
-.nh-option-btn:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(255,255,255,0.15);
-  color: #fff;
+.nh-opt-btn:hover { background: var(--color-mist); border-color: rgba(16,24,32,0.15); color: var(--color-ink); }
+.nh-opt-btn--on {
+  background: rgba(22,131,106,0.08);
+  border-color: rgba(22,131,106,0.35);
+  color: var(--color-ink);
 }
-.nh-option-btn--selected {
-  background: rgba(22,131,106,0.15);
-  border-color: rgba(22,131,106,0.4);
-  color: #fff;
-}
-.nh-option-btn--selected:hover {
-  background: rgba(22,131,106,0.22);
-}
-.nh-option-btn:focus-visible {
-  outline: 2px solid #BFFF00;
-  outline-offset: 2px;
-}
+.nh-opt-btn--on:hover { background: rgba(22,131,106,0.13); }
+.nh-opt-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.nh-opt-label { flex: 1; }
 
 /* Check indicator */
 .nh-check {
@@ -801,79 +798,99 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   width: 1rem;
   height: 1rem;
   border-radius: 0.25rem;
-  border: 1.5px solid rgba(255,255,255,0.2);
-  background: transparent;
+  border: 1.5px solid rgba(16,24,32,0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: background 0.1s ease, border-color 0.1s ease;
 }
-.nh-check--on {
-  background: var(--color-brand);
-  border-color: var(--color-brand);
-  color: #fff;
-}
+.nh-check--on { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
 
-/* -------------------------------------------------------------------------
-   Textarea
-   ------------------------------------------------------------------------- */
+/* ── Hints, fields, labels ──────────────────────────────────────────────── */
+.nh-hint { font-size: 0.75rem; color: rgba(16,24,32,0.5); line-height: 1.5; }
+.nh-field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(16,24,32,0.65);
+  margin-bottom: 0.25rem;
+}
+.nh-optional { font-weight: 400; color: rgba(16,24,32,0.4); }
 .nh-textarea {
   width: 100%;
-  padding: 0.5rem 0.625rem;
-  border-radius: 0.25rem;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(0,0,0,0.3);
-  color: #fff;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(16,24,32,0.14);
+  background: #fff;
+  color: var(--color-ink);
   font-size: 0.8125rem;
   line-height: 1.5;
-  resize: vertical;
-  min-height: 4rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
-.nh-textarea::placeholder { color: rgba(255,255,255,0.3); }
-.nh-textarea:hover { border-color: rgba(255,255,255,0.18); }
-.nh-textarea:focus {
-  outline: none;
-  border-color: var(--color-brand);
-  box-shadow: 0 0 0 2px rgba(22,131,106,0.25);
+.nh-textarea::placeholder { color: rgba(16,24,32,0.3); }
+.nh-textarea:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 2px rgba(22,131,106,0.15); }
+
+/* ── Review card ────────────────────────────────────────────────────────── */
+.nh-review-card {
+  border: 1px solid rgba(16,24,32,0.1);
+  border-radius: 0.4rem;
+  background: #fff;
+  overflow: hidden;
 }
+.nh-review-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(16,24,32,0.07);
+}
+.nh-review-row:last-child { border-bottom: none; }
+.nh-review-key {
+  flex-shrink: 0;
+  width: 5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  padding-top: 0.1rem;
+}
+.nh-review-val { font-size: 0.875rem; color: var(--color-ink); line-height: 1.4; }
+.nh-review-desc { color: rgba(16,24,32,0.7); font-size: 0.8125rem; }
+.nh-review-list { font-size: 0.875rem; color: var(--color-ink); line-height: 1.6; padding: 0; margin: 0; list-style: none; }
+.nh-review-list li::before { content: "·  "; color: var(--color-brand); font-weight: 700; }
+.nh-review-note { font-size: 0.75rem; color: rgba(16,24,32,0.45); line-height: 1.5; }
 
-/* -------------------------------------------------------------------------
-   Footer buttons
-   ------------------------------------------------------------------------- */
-
-/* Back */
+/* ── Footer controls ────────────────────────────────────────────────────── */
 .nh-back-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   font-size: 0.75rem;
-  font-weight: 500;
-  color: rgba(255,255,255,0.5);
+  font-weight: 600;
+  color: rgba(16,24,32,0.5);
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
-  transition: color 0.15s ease;
+  transition: color 0.12s ease;
 }
-.nh-back-btn:hover { color: rgba(255,255,255,0.85); }
-.nh-back-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; border-radius: 2px; }
+.nh-back-btn:hover { color: var(--color-ink); }
+.nh-back-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 2px; }
 
-/* Restart */
 .nh-restart-btn {
   font-size: 0.75rem;
-  color: rgba(255,255,255,0.3);
+  color: rgba(16,24,32,0.3);
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
-  transition: color 0.15s ease;
+  transition: color 0.12s ease;
 }
-.nh-restart-btn:hover { color: rgba(255,255,255,0.6); }
-.nh-restart-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; border-radius: 2px; }
+.nh-restart-btn:hover { color: rgba(16,24,32,0.65); }
+.nh-restart-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 2px; }
 
-/* Link-style button */
 .nh-link-btn {
   font-size: 0.75rem;
   font-weight: 600;
@@ -882,124 +899,87 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   border: none;
   cursor: pointer;
   padding: 0;
-  transition: color 0.15s ease;
+  transition: color 0.12s ease;
 }
-.nh-link-btn:hover { color: #fff; }
-.nh-link-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; border-radius: 2px; }
+.nh-link-btn:hover { color: var(--color-brand-dark); }
+.nh-link-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 2px; }
 
-/* Primary advance button */
+/* Primary advance */
 .nh-primary-btn {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.375rem;
   padding: 0.625rem 1rem;
-  border-radius: 0.375rem;
+  border-radius: 0.4rem;
   background: var(--color-brand);
   color: #fff;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   border: none;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    transform        0.18s var(--ease-hj),
-    box-shadow       0.18s var(--ease-hj);
+  transition: background 0.15s ease, transform 0.15s var(--ease-hj), box-shadow 0.15s var(--ease-hj);
 }
 .nh-primary-btn:hover {
   background: var(--color-brand-dark);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(22,131,106,0.3);
 }
-.nh-primary-btn:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: 0.06s;
-}
-.nh-primary-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-.nh-primary-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
+.nh-primary-btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.06s; }
+.nh-primary-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.nh-primary-btn:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 2px; }
 
-/* WhatsApp send button — orange, the decisive action colour */
-.nh-whatsapp-btn {
+/* WhatsApp send — orange, the decisive action colour */
+.nh-wa-btn {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
+  padding: 0.6875rem 1rem;
+  border-radius: 0.4rem;
   background: var(--color-orange);
   color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
   border: none;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    transform        0.18s var(--ease-hj),
-    box-shadow       0.18s var(--ease-hj);
+  transition: background 0.15s ease, transform 0.15s var(--ease-hj), box-shadow 0.15s var(--ease-hj);
 }
-.nh-whatsapp-btn:hover {
-  background: #e07d00;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(255,140,0,0.4);
-}
-.nh-whatsapp-btn:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: 0.06s;
-}
-.nh-whatsapp-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
+.nh-wa-btn:hover { background: #e07d00; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,140,0,0.35); }
+.nh-wa-btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.06s; }
+.nh-wa-btn:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
 
-/* Secondary WhatsApp link (category step) */
-.nh-whatsapp-secondary {
+/* Secondary WhatsApp text link */
+.nh-wa-secondary {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  gap: 0.4rem;
+  padding: 0.4375rem 0.75rem;
   border-radius: 0.375rem;
-  border: 1px solid rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.65);
+  border: 1px solid rgba(16,24,32,0.1);
+  background: transparent;
+  color: rgba(16,24,32,0.5);
   font-size: 0.75rem;
   font-weight: 500;
   text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
 }
-.nh-whatsapp-secondary:hover {
-  border-color: rgba(255,140,0,0.4);
-  color: var(--color-orange);
-  background: rgba(255,140,0,0.06);
-}
-.nh-whatsapp-secondary:focus-visible { outline: 2px solid #BFFF00; outline-offset: 2px; }
+.nh-wa-secondary:hover { border-color: rgba(255,140,0,0.4); color: var(--color-orange); background: rgba(255,140,0,0.05); }
+.nh-wa-secondary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
-/* -------------------------------------------------------------------------
-   Mobile adjustments
-   ------------------------------------------------------------------------- */
+/* ── Mobile ─────────────────────────────────────────────────────────────── */
 @media (max-width: 480px) {
-  .nh-root {
-    bottom: 1rem;
-    right: 1rem;
-  }
-  .nh-panel {
-    width: calc(100vw - 2rem);
-    max-height: calc(100dvh - 7rem);
-  }
+  .nh-root { bottom: 0.875rem; right: 0.875rem; }
+  .nh-panel { width: calc(100vw - 1.75rem); max-height: calc(100dvh - 6rem); }
 }
-
 /* Touch: suppress lift effects */
 @media (hover: none) {
   .nh-trigger:hover,
   .nh-primary-btn:hover,
-  .nh-whatsapp-btn:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  .nh-category-btn:hover { transform: none; }
+  .nh-wa-btn:hover,
+  .nh-cat-btn:hover { transform: none; box-shadow: none; }
 }
