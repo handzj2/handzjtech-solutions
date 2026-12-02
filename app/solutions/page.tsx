@@ -128,7 +128,8 @@ export default function SolutionsPage() {
                 data-hj-reveal
                 style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}
               >
-                <p className="text-xs font-semibold text-brand">Step {s.step}</p>
+                {/* Amber step number — refined emphasis */}
+                <p className="text-xs font-semibold text-brand-amber">Step {s.step}</p>
                 <p className="mt-2 text-sm font-semibold text-white">{s.title}</p>
                 <p className="mt-2 text-xs leading-relaxed text-white/60">
                   {s.description}

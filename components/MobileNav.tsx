@@ -72,7 +72,7 @@ export default function MobileNav({ items, cta }: MobileNavProps) {
           <Link
             href={cta.href}
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded bg-brand px-5 text-sm font-medium tracking-tight text-white shadow-sm hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded bg-brand-orange px-5 text-sm font-medium tracking-tight text-white shadow-sm hover:bg-[#e07d00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {cta.label}
           </Link>

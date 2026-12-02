@@ -19,8 +19,14 @@ export default function Footer() {
             <p className="mt-2 text-xs leading-relaxed text-white/45">
               {company.tagline}
             </p>
-            <div className="mt-4">
-              <HandzJStrike tone="amber" className="w-12" />
+            <div className="mt-4 flex items-center gap-3">
+              {/* Amber strike — standard brand motif */}
+              <HandzJStrike tone="amber" className="w-10" />
+              {/* Lime dot — single deliberate accent in the footer */}
+              <span
+                className="inline-block h-1.5 w-1.5 rounded-full bg-brand-lime opacity-70"
+                aria-hidden="true"
+              />
             </div>
           </div>
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "onDark";
+type Variant = "primary" | "secondary" | "ghost" | "onDark" | "cta";
 
 /*
  * Base: static string, fully scannable by Tailwind JIT.
@@ -17,6 +17,8 @@ const variants: Record<Variant, string> = {
   secondary: "hj-btn-secondary border border-mist bg-white text-ink",
   ghost:     "hj-btn-ghost border border-transparent bg-transparent text-brand",
   onDark:    "hj-btn-on-dark border border-white/20 bg-white/5 text-white",
+  // Sunset Orange — decisive primary action (header CTA, diagnostic entry)
+  cta:       "hj-btn-cta bg-brand-orange text-white shadow-sm",
 };
 
 type LinkButtonProps = {

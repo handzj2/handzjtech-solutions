@@ -122,7 +122,8 @@ export default function HomePage() {
               data-hj-reveal
               style={{ "--reveal-delay": "280ms" } as React.CSSProperties}
             >
-              <Button href="/diagnostic">{diagnosticConfig.shortName}</Button>
+              {/* Orange CTA — decisive entry point */}
+              <Button href="/diagnostic" variant="cta">{diagnosticConfig.shortName}</Button>
               <Button href={demoWhatsApp} external variant="secondary">
                 Chat on WhatsApp
               </Button>
@@ -532,9 +533,9 @@ export default function HomePage() {
       </section>
 
       {/* ------------------------------------------------------------------ */}
-      {/* CTA — Dark close                                                     */}
+      {/* CTA — Dark close with deeper background                             */}
       {/* ------------------------------------------------------------------ */}
-      <section className="bg-ink py-20 sm:py-24">
+      <section className="bg-ink-deep py-20 sm:py-24">
         <Container>
           <div
             className="flex flex-col items-start gap-8 rounded border border-white/10 bg-ink-soft p-8 shadow-hj-depth sm:flex-row sm:items-center sm:justify-between sm:p-10"

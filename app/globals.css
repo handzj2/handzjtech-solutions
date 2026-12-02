@@ -259,6 +259,18 @@ body {
   transition-duration: 0.06s;
 }
 
+/* CTA — Sunset Orange, decisive primary action */
+.hj-btn-cta:hover {
+  background-color: #e07d00;
+  transform:        translateY(-1px);
+  box-shadow:       0 4px 16px rgba(255, 140, 0, 0.35);
+}
+.hj-btn-cta:active {
+  transform:        translateY(0) scale(0.985);
+  box-shadow:       none;
+  transition-duration: 0.06s;
+}
+
 /* Touch: suppress lift */
 @media (hover: none) {
   .hj-btn-primary:hover,

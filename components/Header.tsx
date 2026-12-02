@@ -27,8 +27,9 @@ export default function Header() {
           </ul>
         </nav>
 
+        {/* CTA — orange is the decisive action colour in the DNA */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button href={demoCta.href} className="!min-h-[40px] !px-4 !text-xs">
+          <Button href={demoCta.href} variant="cta" className="!min-h-[40px] !px-4 !text-xs">
             {demoCta.label}
           </Button>
         </div>
