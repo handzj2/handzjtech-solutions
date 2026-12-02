@@ -4,6 +4,7 @@ import SkipLink from "@/components/SkipLink";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HandzJMotion from "@/components/HandzJMotion";
+import NeedHelp from "@/components/NeedHelp";
 import { company, contact } from "@/lib/content";
 import { siteOrigin, googleSiteVerification } from "@/lib/site";
 
@@ -164,6 +165,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {/* Need Help — floating CTA, closed by default, present on every page */}
+        <NeedHelp />
       </body>
     </html>
   );

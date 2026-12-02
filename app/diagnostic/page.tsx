@@ -35,10 +35,9 @@ export default function DiagnosticPage() {
           </div>
           <div className="overflow-hidden rounded-lg border border-white/10 shadow-hj-depth-lg" data-hj-reveal="scale">
             <Image
-              src={diagnosticConfig.brandImage}
+              src="/brand/kazi-branding-dark-web.webp"
               alt="Kazi by HandzJ — Diagnose, Optimise, Transform"
-              width={1000}
-              height={667}
+              width={1200} height={800}
               className="h-auto w-full object-cover object-center"
               priority
               sizes="(max-width: 1280px) 100vw, 1200px"

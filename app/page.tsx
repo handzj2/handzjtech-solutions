@@ -79,7 +79,7 @@ export default function HomePage() {
         <Container className="py-10 sm:py-12">
           <div className="overflow-hidden rounded-lg border border-white/10 shadow-hj-depth-lg" data-hj-reveal="scale">
             <Image
-              src="/brand/handzj-branding-splash-og.png"
+              src="/brand/handzj-branding-splash.webp"
               alt="HandzJ Tech Solutions — We Build Brands. We Power Systems. We Drive Growth."
               width={1200} height={675}
               className="h-auto w-full object-cover object-center"
