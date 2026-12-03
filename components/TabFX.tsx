@@ -6,34 +6,21 @@ import { usePathname } from "next/navigation";
 /**
  * HandzJ Tab Effects — v3
  *
- * Uses the real new HJ logo geometry in every frame.
- *
- * Favicon animation:
- *   TEASER  — cursor exits via top edge → one build sequence
- *   AWAY    — tab hidden → loops tagline + page messages (max 60s)
- *   WELCOME — tab returns → Lime burst + "Welcome back"
- *   ROUTE   — page navigation → 3-frame flash of the page icon, settles
- *
- * Header logo:
- *   Triggers a CSS class on <header> at every route change so the
- *   HeaderLockup can play a re-entrance animation.
- *
- * Respects prefers-reduced-motion throughout.
- * No network calls. No tracking.
+ * Favicon: original monoline 12-frame build sequence (designed for tab size).
+ * Route change: favicon micro-flash + header logo re-entrance trigger.
  */
 export default function TabFX() {
   const pathname = usePathname();
   const prevPath = useRef<string | null>(null);
 
-  /* ── Core effect: set up all event listeners once ─────────────────── */
   useEffect(() => {
     const win = window as Window & { __hjTabFx?: boolean };
     if (win.__hjTabFx) return;
     win.__hjTabFx = true;
 
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    /* ── Favicon link management ──────────────────────────────────────── */
+    /* ── Favicon link management ─────────────────────────────────────── */
     function getOrCreateSvgLink(): HTMLLinkElement {
       let el = document.querySelector(
         'link[rel="icon"][type="image/svg+xml"]'
@@ -52,10 +39,7 @@ export default function TabFX() {
         'link[rel="icon"]:not([type="image/svg+xml"]), link[rel="shortcut icon"]'
       ).forEach((el) => {
         const l = el as HTMLLinkElement;
-        if (!l.dataset.hjSaved) {
-          l.dataset.hjSaved = l.rel;
-          l.rel = "icon-disabled-hj";
-        }
+        if (!l.dataset.hjSaved) { l.dataset.hjSaved = l.rel; l.rel = "icon-disabled-hj"; }
       });
     }
 
@@ -72,153 +56,79 @@ export default function TabFX() {
     const baseTitle = document.title;
     svgLink.href    = baseHref;
 
-    /* ── Frame generator — real HJ geometry ──────────────────────────── */
+    /* ── Original monoline frame generator ───────────────────────────── */
     /*
-     * The new logo (Engineered Geometric D1) has:
-     *   H — green filled slab (two vertical slabs + crossbar)
-     *   J — silver bracket shape (inverted-U bracket + descending foot)
-     *   Amber diagonal stripe — corner to corner bottom-right
-     *   Lime dot — accent (used in burst / dot frames)
+     * This is the ORIGINAL sequence from the design specification.
+     * It uses monoline strokes because they read clearly at 16-32px tab size.
+     * The real logo geometry is used on the page — the tab icon uses
+     * this simplified construction optimised for tiny display sizes.
      *
-     * We render into a 64×64 viewBox (browser favicon size).
-     * The HJ mark occupies ~40×36 centred, leaving room for the dot.
-     *
-     * Build sequence (12 frames):
-     *   1-3  H left slab builds up
-     *   4    H crossbar snaps in
-     *   5-7  J bracket drops in from above
-     *   8    Amber stripe draws across
-     *   9-11 Lime dot pops with ring burst
-     *   12   Final settled state
+     * Sequence: H builds (1-4) → J drops in (5-8) → dot pops (9-12)
      */
+    function draw(p: number, d: string) { return p <= 0.02 ? "" : d; }
 
-    // Scale factor: fit the ~656-unit mark into 42px of the 64px canvas
-    const S  = 42 / 656;
-    const OX = 11; // x offset to centre horizontally
-    const OY = 11; // y offset to centre vertically
-
-    // Transform a point from logo units to favicon units
-    const tx = (x: number) => (OX + x * S).toFixed(2);
-    const ty = (y: number) => (OY + y * S).toFixed(2);
-
-    // Rounded rect background (matches app icon)
-    const BG =
-      `<defs>` +
-      `<linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">` +
-      `<stop offset="0" stop-color="#0E1D19"/>` +
-      `<stop offset="1" stop-color="#050B10"/>` +
-      `</linearGradient></defs>` +
-      `<rect width="64" height="64" rx="14" fill="url(#fbg)"/>`;
-
-    // Amber diagonal stripe (scales with logo progress)
-    function stripe(progress: number): string {
-      if (progress <= 0) return "";
-      // Diagonal from bottom-right corner area, like the app icon
-      const x1 = 64, y1 = 64 * (1 - progress);
-      const x2 = 64 * (1 - progress), y2 = 64;
-      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FEB71F" stroke-width="3.5" opacity="0.9"/>`;
-    }
-
-    // H slab — green filled shape, progress 0→1 reveals height
-    function hShape(progress: number): string {
-      if (progress <= 0.01) return "";
-      // Left stem: x=35→100, full height 35→530 (logo units), scaled
-      const lx1 = +tx(35), ly1 = +ty(35 + (1 - progress) * 240);
-      const lx2 = +tx(100);
-      const lh  = +ty(530) - ly1;
-      // Right stem shares the crossbar connection
-      const rx1 = +tx(450), ry1 = ly1;
-      const rx2 = +tx(545);
-      const bar_y1 = +ty(250), bar_y2 = +ty(365);
-      const bar_x1 = +tx(135), bar_x2 = +tx(480);
-
-      if (lh <= 0) return "";
-      return (
-        // Left slab
-        `<rect x="${lx1}" y="${ly1.toFixed(2)}" width="${(lx2 - lx1).toFixed(2)}" height="${lh.toFixed(2)}" rx="2" fill="#019765"/>` +
-        // Crossbar (only once H is mostly built)
-        (progress > 0.6
-          ? `<rect x="${bar_x1}" y="${bar_y1.toFixed(2)}" width="${(bar_x2 - bar_x1).toFixed(2)}" height="${(bar_y2 - bar_y1).toFixed(2)}" rx="1.5" fill="#019765"/>`
-          : "") +
-        // Right slab (only once crossbar is in)
-        (progress > 0.75
-          ? `<rect x="${rx1}" y="${ry1.toFixed(2)}" width="${(rx2 - rx1).toFixed(2)}" height="${lh.toFixed(2)}" rx="2" fill="#019765"/>`
-          : "")
-      );
-    }
-
-    // J bracket — silver, drops in from above, progress 0→1
-    function jShape(progress: number): string {
-      if (progress <= 0.01) return "";
-      const drop = (1 - progress) * 20; // drops in from above
-      const op   = Math.min(1, progress * 2);
-      // Top bar of bracket
-      const bx1 = +tx(345), by1 = +ty(150) - drop;
-      const bx2 = +tx(690), bw = bx2 - bx1;
-      // Right column
-      const cx  = +tx(655), cy1 = by1, cy2 = +ty(530) - drop, ch = cy2 - cy1;
-      const cw  = +tx(690) - cx;
-      // Bottom foot (J descender)
-      const fx1 = +tx(305), fy1 = +ty(315) - drop;
-      const fw  = +tx(405) - fx1, fh = +ty(658) - fy1;
-
-      return (
-        `<g opacity="${op.toFixed(2)}">` +
-        // Top bar
-        `<rect x="${bx1.toFixed(2)}" y="${by1.toFixed(2)}" width="${bw.toFixed(2)}" height="${(+tx(690) - bx2 + 3).toFixed(2)}" rx="1.5" fill="#E3E5E7"/>` +
-        // Right column
-        `<rect x="${cx.toFixed(2)}" y="${cy1.toFixed(2)}" width="${Math.max(cw, 2).toFixed(2)}" height="${ch.toFixed(2)}" rx="1.5" fill="#E3E5E7"/>` +
-        // Foot
-        `<rect x="${fx1.toFixed(2)}" y="${fy1.toFixed(2)}" width="${fw.toFixed(2)}" height="${Math.abs(fh).toFixed(2)}" rx="1.5" fill="#E3E5E7"/>` +
-        `</g>`
-      );
-    }
-
-    function dot(scale: number): string {
-      if (scale <= 0) return "";
-      return `<circle cx="54" cy="11" r="${(3.5 * scale).toFixed(1)}" fill="#BFFF00"/>`;
-    }
-
-    function ring(r: number): string {
-      if (r <= 0) return "";
-      return `<circle cx="54" cy="11" r="${(4 + r * 12).toFixed(1)}" fill="none" stroke="#BFFF00" stroke-width="2" opacity="${(1 - r).toFixed(2)}"/>`;
-    }
-
-    function makeFrame(o: {
-      h: number; j: number; stripe: number; dot: number; ring?: number;
+    function frame(o: {
+      h: number; bar: number; j: number; dot: number; ring?: number;
     }): string {
-      const rr = o.ring ?? 0;
-      return "data:image/svg+xml," + encodeURIComponent(
+      const { h, bar, j, dot } = o;
+      const ring = o.ring ?? 0;
+      const jy   = (1 - j) * -22;
+
+      const stem = (x: number) =>
+        draw(h, `<path d="M${x} 15v34" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - h}"/>`);
+
+      const svg =
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
-        BG +
-        stripe(o.stripe) +
-        hShape(o.h) +
-        jShape(o.j) +
-        ring(rr) +
-        dot(o.dot) +
-        `</svg>`
-      );
+        // Background: dark rounded square matching the real app icon
+        `<defs><linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">` +
+        `<stop offset="0" stop-color="#0E1D19"/>` +
+        `<stop offset="1" stop-color="#050B10"/>` +
+        `</linearGradient></defs>` +
+        `<rect width="64" height="64" rx="14" fill="url(#fbg)"/>` +
+        // H stems and crossbar — Ivory monoline strokes
+        `<g fill="none" stroke="#F7F5EF" stroke-width="7" stroke-linecap="round">` +
+          stem(15) + stem(32) +
+          draw(bar, `<path d="M15 32h17" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - bar}"/>`) +
+        `</g>` +
+        // J — Amber, drops in from above
+        (j > 0.02
+          ? `<g opacity="${Math.min(1, j * 1.6).toFixed(2)}" transform="translate(0 ${jy.toFixed(1)})" fill="none" stroke-linecap="round">` +
+            `<path d="M48 15v22a10 10 0 0 1-10 10h-6" stroke="#050B10" stroke-width="13"/>` +
+            `<path d="M48 15v22a10 10 0 0 1-10 10h-6" stroke="#D99A2B" stroke-width="7"/>` +
+            `</g>`
+          : "") +
+        // Lime ring burst
+        (ring > 0
+          ? `<circle cx="48" cy="15" r="${(4 + ring * 12).toFixed(1)}" fill="none" stroke="#BFFF00" stroke-width="2.5" opacity="${(1 - ring).toFixed(2)}"/>`
+          : "") +
+        // Lime dot
+        (dot > 0
+          ? `<circle cx="48" cy="15" r="${(3.5 * dot).toFixed(1)}" fill="#BFFF00"/>`
+          : "") +
+        `</svg>`;
+
+      return "data:image/svg+xml," + encodeURIComponent(svg);
     }
 
-    // 12-frame build sequence
+    // The original 12-frame sequence — exactly as specified in the design
     const FR = [
-      makeFrame({ h: .2,  j: 0,    stripe: 0,   dot: 0              }),
-      makeFrame({ h: .45, j: 0,    stripe: 0,   dot: 0              }),
-      makeFrame({ h: .75, j: 0,    stripe: 0,   dot: 0              }),
-      makeFrame({ h: 1,   j: 0,    stripe: 0,   dot: 0              }),
-      makeFrame({ h: 1,   j: .3,   stripe: 0,   dot: 0              }),
-      makeFrame({ h: 1,   j: .65,  stripe: 0,   dot: 0              }),
-      makeFrame({ h: 1,   j: 1,    stripe: 0,   dot: 0              }),
-      makeFrame({ h: 1,   j: 1,    stripe: .6,  dot: 0              }),
-      makeFrame({ h: 1,   j: 1,    stripe: 1,   dot: 0              }),
-      makeFrame({ h: 1,   j: 1,    stripe: 1,   dot: .8, ring: .25  }),
-      makeFrame({ h: 1,   j: 1,    stripe: 1,   dot: 1,  ring: .65  }),
-      makeFrame({ h: 1,   j: 1,    stripe: 1,   dot: 1              }),
+      frame({ h: .25, bar: 0,  j: 0,    dot: 0               }), // 1
+      frame({ h: .6,  bar: 0,  j: 0,    dot: 0               }), // 2
+      frame({ h: 1,   bar: .5, j: 0,    dot: 0               }), // 3
+      frame({ h: 1,   bar: 1,  j: 0,    dot: 0               }), // 4
+      frame({ h: 1,   bar: 1,  j: .3,   dot: 0               }), // 5
+      frame({ h: 1,   bar: 1,  j: .65,  dot: 0               }), // 6
+      frame({ h: 1,   bar: 1,  j: 1,    dot: 0               }), // 7
+      frame({ h: 1,   bar: 1,  j: 1,    dot: .5              }), // 8
+      frame({ h: 1,   bar: 1,  j: 1,    dot: 1.5, ring: .2   }), // 9
+      frame({ h: 1,   bar: 1,  j: 1,    dot: 1,   ring: .55  }), // 10
+      frame({ h: 1,   bar: 1,  j: 1,    dot: 1.25, ring: .9  }), // 11
+      frame({ h: 1,   bar: 1,  j: 1,    dot: 1               }), // 12
     ];
 
-    const BURST = makeFrame({ h: 1, j: 1, stripe: 1, dot: 1.5, ring: .3 });
+    const BURST = frame({ h: 1, bar: 1, j: 1, dot: 1.6, ring: .35 });
 
-    const STEP_MS = 400;
+    const STEP_MS = 420;
     const STEPS   = 12;
 
     let timer:    ReturnType<typeof setInterval>  | null = null;
@@ -226,46 +136,20 @@ export default function TabFX() {
     let welcomeT: ReturnType<typeof setTimeout>   | null = null;
     let routeT:   ReturnType<typeof setTimeout>   | null = null;
     let s    = 0;
-    let mode: "teaser" | "away" | "route" | null = null;
+    let mode: "teaser" | "away" | null = null;
 
-    /* ── Context icons (page-flash) ───────────────────────────────────── */
-    // 3-frame route flash: show context icon briefly then settle to full mark
-    function routeFlash(pathname: string) {
-      if (reduced) return;
+    /* ── Route flash ─────────────────────────────────────────────────── */
+    function routeFlash(path: string) {
       if (routeT) clearTimeout(routeT);
+      // Play frames 1→4 (H build only) as a quick 3-frame flash
       suppressOtherIcons();
-
-      // Pick a tinted version of the final frame based on the page
-      const tint = pageTint(pathname);
-      const f1 = makeFrame({ h: .4, j: 0, stripe: 0, dot: 0 });
-      const f2 = makeFrame({ h: .8, j: .4, stripe: .3, dot: 0 });
-      const full = makeFrame({ h: 1, j: 1, stripe: 1, dot: 1 });
-
-      svgLink.href = f1;
-      setTimeout(() => { svgLink.href = f2; }, 160);
-      setTimeout(() => { svgLink.href = full; }, 320);
-      routeT = setTimeout(() => {
-        restoreOtherIcons();
-        svgLink.href = baseHref;
-      }, 900);
-
-      // Also flash title briefly
-      const prev = document.title;
-      document.title = tint;
-      setTimeout(() => { document.title = prev; }, 1200);
+      svgLink.href = FR[0];
+      setTimeout(() => { svgLink.href = FR[2]; }, 140);
+      setTimeout(() => { svgLink.href = FR[11]; }, 280);
+      routeT = setTimeout(() => { restoreOtherIcons(); svgLink.href = baseHref; }, 800);
     }
 
-    function pageTint(p: string): string {
-      if (p.includes("diagnostic")) return "· Kazi — HandzJ";
-      if (p.includes("product"))    return "· Products — HandzJ";
-      if (p.includes("solution"))   return "· Solutions — HandzJ";
-      if (p.includes("project"))    return "· Projects — HandzJ";
-      if (p.includes("contact"))    return "· Contact — HandzJ";
-      if (p.includes("about"))      return "· About — HandzJ";
-      return "· HandzJ Tech Solutions";
-    }
-
-    /* ── Voice ────────────────────────────────────────────────────────── */
+    /* ── Voice ───────────────────────────────────────────────────────── */
     const TAG = ["» We Build Brands", "» We Power Systems", "» We Drive Growth"];
 
     function enquiryWaiting(): boolean {
@@ -294,7 +178,7 @@ export default function TabFX() {
       return TAG[(step / 4) | 0];
     }
 
-    /* ── Engine ───────────────────────────────────────────────────────── */
+    /* ── Engine ──────────────────────────────────────────────────────── */
     function tick() {
       svgLink.href   = FR[s % STEPS];
       document.title = titleFor(s);
@@ -303,8 +187,7 @@ export default function TabFX() {
     }
 
     function run(m: "teaser" | "away") {
-      stop();
-      mode = m; s = 0;
+      stop(); mode = m; s = 0;
       suppressOtherIcons();
       tick();
       timer = setInterval(tick, STEP_MS);
@@ -314,14 +197,12 @@ export default function TabFX() {
     function stop(keepFinal = false) {
       if (timer)   clearInterval(timer);
       if (stopper) clearTimeout(stopper);
-      timer = stopper = null;
-      mode  = null; s = 0;
+      timer = stopper = null; mode = null; s = 0;
       restoreOtherIcons();
       if (keepFinal) {
         setTimeout(() => { svgLink.href = baseHref; document.title = baseTitle; }, 900);
       } else {
-        svgLink.href   = baseHref;
-        document.title = baseTitle;
+        svgLink.href = baseHref; document.title = baseTitle;
       }
     }
 
@@ -332,12 +213,11 @@ export default function TabFX() {
       document.title = "· Welcome back — HandzJ";
       welcomeT = setTimeout(() => {
         restoreOtherIcons();
-        svgLink.href   = baseHref;
-        document.title = baseTitle;
+        svgLink.href = baseHref; document.title = baseTitle;
       }, 2500);
     }
 
-    /* ── Triggers ─────────────────────────────────────────────────────── */
+    /* ── Triggers ────────────────────────────────────────────────────── */
     let last = 0;
     const TEASER_KEY = "hj.tabfx.teaser";
 
@@ -354,11 +234,11 @@ export default function TabFX() {
     }
 
     function onVisibilityChange() {
-      if (document.hidden) { run("away"); }
+      if (document.hidden) run("away");
       else { const was = mode === "away"; stop(); if (was) welcome(); }
     }
 
-    // Expose route flash so the pathname effect can call it
+    // Expose route flash for the pathname effect
     (win as Window & { __hjRouteFlash?: (p: string) => void }).__hjRouteFlash = routeFlash;
 
     document.addEventListener("mouseleave",       onMouseLeave);
@@ -375,25 +255,20 @@ export default function TabFX() {
     };
   }, []);
 
-  /* ── Route change effect ──────────────────────────────────────────── */
+  /* ── Route change ────────────────────────────────────────────────── */
   useEffect(() => {
-    if (prevPath.current === null) {
-      // First render — just record path, no flash
-      prevPath.current = pathname;
-      return;
-    }
+    if (prevPath.current === null) { prevPath.current = pathname; return; }
     if (prevPath.current === pathname) return;
     prevPath.current = pathname;
 
-    // Trigger the favicon flash via the exposed function
+    // Favicon flash
     const fn = (window as Window & { __hjRouteFlash?: (p: string) => void }).__hjRouteFlash;
     if (fn) fn(pathname);
 
-    // Signal the header to play its entrance animation
+    // Header logo re-entrance
     const header = document.querySelector("[data-hj-header]");
     if (header) {
       header.classList.remove("hj-logo-enter");
-      // Force reflow so the class removal takes effect before re-adding
       void (header as HTMLElement).offsetHeight;
       header.classList.add("hj-logo-enter");
     }
