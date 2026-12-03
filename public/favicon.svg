@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101820"/>
-  <!-- H stems and bar — Ivory -->
-  <g fill="none" stroke="#F7F5EF" stroke-width="7" stroke-linecap="round">
-    <path d="M15 15v34"/>
-    <path d="M32 15v34"/>
-    <path d="M15 32h17"/>
-  </g>
-  <!-- J tail — Amber with Ink knockout -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M48 15v22a10 10 0 0 1-10 10h-6" stroke="#101820" stroke-width="13"/>
-    <path d="M48 15v22a10 10 0 0 1-10 10h-6" stroke="#D99A2B" stroke-width="7"/>
-  </g>
-  <!-- Lime dot -->
-  <circle cx="48" cy="15" r="3.5" fill="#BFFF00"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1D19"/><stop offset="1" stop-color="#050B10"/></linearGradient><linearGradient id="gs" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#019765" stop-opacity=".55"/><stop offset="1" stop-color="#019765" stop-opacity=".12"/></linearGradient><clipPath id="r"><rect width="1024" height="1024" rx="228"/></clipPath></defs><rect width="1024" height="1024" rx="228" fill="url(#bg)"/><g clip-path="url(#r)"><path d="M1024 520L560 1024H1024Z" fill="url(#gs)"/><path d="M1024 470L520 1024" stroke="#FEB71F" stroke-width="10" fill="none"/><path d="M0 150L150 0" stroke="#019765" stroke-width="10" stroke-opacity=".5" fill="none"/></g><g transform="translate(217.62 232)"><g transform="translate(0 0) scale(0.89888) translate(-35 -35)"><path d="M35 100A65 65 0 0 1 100 35H135V185H480A65 65 0 0 1 545 250V365A65 65 0 0 1 480 430H450V285H135V470A60 60 0 0 1 75 530H35Z" fill="#019765"/><path d="M345 150L470 35H655A35 35 0 0 1 690 70V495A35 35 0 0 1 655 530H450V470H590V95H455V150Z" fill="#E3E5E7"/><path d="M305 315H405V548A110 110 0 0 1 295 658H205L305 558Z" fill="#E3E5E7"/></g></g></svg>
