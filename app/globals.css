@@ -1063,3 +1063,40 @@ html.js-ready [data-hj-reveal="scale"] { transform: scale(0.97) translateY(10px)
   .nh-wa-btn:hover,
   .nh-cat-btn:hover { transform: none; box-shadow: none; }
 }
+
+/* =========================================================================
+   Header logo motion — page-transition entrance
+   
+   TabFX adds .hj-logo-enter to [data-hj-header] on every route change.
+   .hj-logo-lockup inside responds with a brief re-entrance animation.
+   ========================================================================= */
+
+/* Page-load: logo starts visible (no opacity:0 flash) */
+.hj-logo-lockup {
+  display: inline-flex;
+  animation: hj-logo-load 0.5s var(--ease-hj) both;
+  animation-delay: 60ms;
+}
+
+@keyframes hj-logo-load {
+  0%   { opacity: 0; transform: translateX(-6px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Route change: quick slide-refresh */
+[data-hj-header].hj-logo-enter .hj-logo-lockup {
+  animation: hj-logo-route 0.35s var(--ease-hj) both;
+}
+
+@keyframes hj-logo-route {
+  0%   { opacity: 0.4; transform: translateX(-4px) scale(0.98); }
+  100% { opacity: 1;   transform: translateX(0)    scale(1);    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hj-logo-lockup,
+  [data-hj-header].hj-logo-enter .hj-logo-lockup {
+    animation: none !important;
+  }
+}
