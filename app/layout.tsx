@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [
       {
-        url: "/brand/logo-handzj-approved.png",
-        width: 512,
-        height: 512,
+        url: "/brand/handzj-app-icon-1024.png",
+        width: 1024,
+        height: 1024,
         alt: `${company.name} logo`,
       },
     ],
@@ -59,19 +59,21 @@ export const metadata: Metadata = {
     card: "summary",
     title: `${company.name} — ${company.tagline}`,
     description: defaultDescription,
-    images: ["/brand/logo-handzj-approved.png"],
+    images: ["/brand/handzj-app-icon-1024.png"],
   },
   icons: {
     icon: [
       // SVG favicon — primary, used by TabFX for the animated sequence
       { url: "/favicon.svg", type: "image/svg+xml" },
-      // PNG fallbacks for browsers that don't support SVG favicons
+      // New logo app icon — 256px PNG
+      { url: "/brand/handzj-app-icon-256.png", sizes: "256x256", type: "image/png" },
+      // Legacy PNG fallbacks
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon-192.png",   sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png",   sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/brand/handzj-app-icon-256.png", sizes: "256x256", type: "image/png" }],
   },
   // Google Search Console HTML-tag verification.
   // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION or edit lib/site.ts, then redeploy.
@@ -104,9 +106,9 @@ function StructuredData() {
         url: siteOrigin,
         logo: {
           "@type": "ImageObject",
-          url: `${siteOrigin}/brand/logo-handzj-approved.png`,
-          width: 512,
-          height: 512,
+          url: `${siteOrigin}/brand/handzj-app-icon-1024.png`,
+          width: 1024,
+          height: 1024,
         },
         email: contact.email,
         telephone: contact.phone.raw,

@@ -7,6 +7,10 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     // Aggressive caching — static brand images don't change
     minimumCacheTTL: 60 * 60 * 24 * 365, // 1 year
+    // Allow SVG files (logo kit uses SVG assets)
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 
   // Compress all responses with gzip/brotli
