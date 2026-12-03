@@ -117,12 +117,11 @@ export default function AnimatedLogo({
     #${c("divider")}    { animation: ${c("reveal-up")}   0.22s cubic-bezier(0.16,1,0.3,1) 300ms  both; }
     #${c("wm-letters")} { animation: ${c("wipe-right")}  0.35s cubic-bezier(0.16,1,0.3,1) 380ms  both; }
     #${c("wm-j")}       { animation: ${c("j-drop")}      0.28s cubic-bezier(0.16,1,0.3,1) 580ms  both; }
-    #${c("wm-dot")}     { animation: ${c("dot-pop")}     0.30s cubic-bezier(0.16,1,0.3,1) 720ms  both; }
-
-    /* Clip wrappers */
-    .${c("clip-h")} { overflow: hidden; }
-    .${c("clip-wm")} { overflow: hidden; }
-  `;
+    #${c("wm-dot")}     {
+      animation: ${c("dot-pop")} 0.35s cubic-bezier(0.16,1,0.3,1) 720ms both;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
 
   return (
     <svg
@@ -138,13 +137,10 @@ export default function AnimatedLogo({
       {/* Clip paths for reveal animations */}
       <defs>
         <clipPath id={c("cp-h")}>
-          <rect x="-100" y="-100" width="1000" height="1300" />
-        </clipPath>
-        <clipPath id={c("cp-j")}>
-          <rect x="-100" y="-100" width="1000" height="1300" />
+          <rect x="-100" y="-100" width="1400" height="1400" />
         </clipPath>
         <clipPath id={c("cp-wm")}>
-          <rect x="1200" y="-100" width="3700" height="1300" />
+          <rect x="1200" y="-100" width="3700" height="1400" />
         </clipPath>
       </defs>
 
@@ -183,7 +179,7 @@ export default function AnimatedLogo({
           </g>
         </g>
 
-        {/* ── Wordmark ── */}
+        {/* ── Wordmark (clipped for wipe) ── */}
         <g clipPath={`url(#${c("cp-wm")})`}>
           {/* H, A, N, D, Z — ivory, wipe right */}
           <g id={c("wm-letters")} transform="translate(1415.81 153)" fill="#F1F2F0" fillRule="evenodd">
@@ -207,11 +203,12 @@ export default function AnimatedLogo({
               fill="#019765"
             />
           </g>
+        </g>
 
-          {/* Amber dot — pops last */}
-          <g id={c("wm-dot")} transform="translate(1415.81 153)">
-            <circle cx="3229" cy="-117" r="71" fill="#FEB71F" />
-          </g>
+        {/* Amber dot — OUTSIDE clipPath so transform-box works correctly */}
+        {/* Position: translate(1415.81+3229, 153+(-117)) = (4644.81, 36) */}
+        <g id={c("wm-dot")}>
+          <circle cx="4644.81" cy="36" r="71" fill="#FEB71F" />
         </g>
       </g>
     </svg>
